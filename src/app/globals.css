@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rose: #c25e78;
+  --color-rose-deep: #9c4058;
+  --color-sage: #46604c;
+  --color-sage-deep: #354838;
+  --color-linen: #e8dacb;
+  --color-linen-deep: #ddd0c0;
+  --color-gold: #c6a46a;
+  --color-plum: #4a3540;
+  --color-plum-soft: #6a5360;
+  --font-serif: var(--font-cormorant), "Iowan Old Style", "Palatino Linotype", serif;
+  --font-sans: var(--font-dm), "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--color-linen);
+  color: var(--color-plum);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #9c4058;
+  color: #e8dacb;
+}
+
+:focus-visible {
+  outline: 2px solid #46604c;
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+
+input,
+textarea {
+  color-scheme: light;
+}
+
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: #4a3540;
+  transition: background-color 9999s ease-out;
+}
+
+.masonry {
+  columns: 1;
+  column-gap: 1rem;
+}
+
+.masonry figure {
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .masonry {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry {
+    columns: 3;
+    column-gap: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
