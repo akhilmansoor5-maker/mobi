@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { DM_Sans, Poppins } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const serif = Cormorant_Garamond({
+const display = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -42,13 +42,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_IN",
     type: "website",
-    images: [{ url: "/images/tea-sunset.jpg", alt: "Sunrise over the tea hills of Kerala" }],
+    images: [{ url: "/images/window-mother.jpg", alt: "A mother holding her baby beside a sunlit window" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "The Hills by Moby | A Premium Postnatal Retreat in Kerala",
     description: site.description,
-    images: ["/images/tea-sunset.jpg"],
+    images: ["/images/window-mother.jpg"],
   },
   icons: {
     icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logos/logo-sage.png`,
@@ -79,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   if (site.phone) jsonLd.telephone = site.phone;
 
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body className="font-sans antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a

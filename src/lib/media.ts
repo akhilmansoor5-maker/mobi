@@ -14,9 +14,9 @@ export type Photo = {
 
 export const media = {
   hero: {
-    src: "/images/tea-sunset.jpg",
-    alt: "Warm sunrise over rolling tea hills",
-    caption: "Hills in the first light",
+    src: "/images/hero-mother.jpg",
+    alt: "A newborn’s feet resting in a soft white wrap",
+    caption: "The smallest rest",
   },
   mist: {
     src: "/images/tea-fog.jpg",

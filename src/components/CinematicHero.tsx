@@ -14,7 +14,7 @@ export function CinematicHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative flex min-h-[100svh] items-end overflow-hidden">
+    <section className="relative flex min-h-[68vh] items-end overflow-hidden md:min-h-[74vh]">
       <Image
         src={photo.src}
         alt={photo.alt}
@@ -23,12 +23,11 @@ export function CinematicHero({
         sizes="100vw"
         className="object-cover"
       />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-linen via-linen/80 to-transparent" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2a2420]/80 via-[#2a2420]/25 to-transparent" />
-      <div className="relative z-10 w-full px-6 pb-16 md:px-12 md:pb-24 lg:px-20">
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2a2420]/80 via-[#2a2420]/25 to-[#2a2420]/10" />
+      <div className="relative z-10 w-full px-6 pb-10 pt-24 md:px-12 md:pb-14 lg:px-16">
         <Eyebrow on="photo">{eyebrow}</Eyebrow>
-        <h1 className="mt-6 max-w-4xl text-[clamp(2.8rem,6.4vw,5.8rem)] text-linen">{title}</h1>
-        {children ? <div className="mt-8 max-w-xl text-linen">{children}</div> : null}
+        <h1 className="mt-4 max-w-3xl text-[clamp(2.4rem,5vw,4.4rem)] text-linen">{title}</h1>
+        {children ? <div className="mt-4 max-w-xl text-linen">{children}</div> : null}
       </div>
     </section>
   );

@@ -9,9 +9,9 @@ export function Statement() {
   const words = lines.map((line) => line.split(" "));
 
   return (
-    <section className="bg-sage px-6 py-28 text-linen md:px-12 md:py-40 lg:py-48">
+    <section className="bg-sage px-6 py-24 text-linen md:px-12 md:py-32">
       <div className="mx-auto max-w-5xl text-center">
-        <h2 className="text-[clamp(2.5rem,6vw,5.3rem)] leading-[1.08]">
+        <h2 className="text-[clamp(2.4rem,5vw,4.4rem)] leading-[1.15]">
           {words.map((line, lineIndex) => (
             <span
               key={line.join("-")}

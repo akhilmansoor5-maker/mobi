@@ -25,9 +25,9 @@ export const site: SiteConfig = {
   name: "The Hills by Moby",
   parent: "Moby",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://thehillsbymoby.com",
-  location: "Malabar, Kerala, India",
+  location: "Manjeri, Malappuram, Kerala",
   description:
-    "A premium postnatal retreat in Malabar, Kerala, where new mothers rest, heal and find their village.",
+    "A premium postnatal retreat in Manjeri, Malappuram, where new mothers rest, heal and find their village.",
   footerLine: "Care for her, so she can care.",
   /** Display phone, for example "+91 00000 00000". Leave empty to hide. */
   phone: "",

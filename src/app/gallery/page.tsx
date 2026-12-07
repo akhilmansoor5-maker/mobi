@@ -5,13 +5,13 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Gallery",
   description:
-    "A visual gallery of motherhood, quiet interiors and the green hills around The Hills by Moby in Malabar, Kerala.",
+    "A visual gallery of motherhood, quiet interiors and the surroundings of The Hills by Moby in Manjeri, Malappuram.",
   path: "/gallery",
 });
 
 export default function GalleryPage() {
   return (
-    <section className="px-6 pb-24 pt-32 md:px-12 md:pt-40 lg:px-20">
+    <section className="px-6 pb-24 pt-14 md:px-12 md:pt-20 lg:px-20">
       <div className="mx-auto max-w-[1400px]">
         <Eyebrow>Gallery</Eyebrow>
         <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end">

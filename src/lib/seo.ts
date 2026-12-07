@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 
 const shareImage = {
-  url: "/images/tea-sunset.jpg",
-  alt: "Sunrise over the tea hills of Kerala",
+  url: "/images/window-mother.jpg",
+  alt: "A mother holding her baby beside a sunlit window",
 };
 
 export function pageMeta({

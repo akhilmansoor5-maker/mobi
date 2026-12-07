@@ -7,9 +7,9 @@ const files = {
 } as const;
 
 const sizes = {
-  sm: "4.25rem",
-  md: "5.5rem",
-  lg: "8.5rem",
+  sm: "3.15rem",
+  md: "4.15rem",
+  lg: "5rem",
 } as const;
 
 export function Logo({

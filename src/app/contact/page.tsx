@@ -8,7 +8,7 @@ import { site, whatsappLink } from "@/lib/site";
 export const metadata = pageMeta({
   title: "Contact",
   description:
-    "Begin a conversation with The Hills by Moby. Enquire about a stay at our postnatal retreat in Malabar, Kerala.",
+    "Begin a conversation with The Hills by Moby. Enquire about a stay at our postnatal retreat in Manjeri, Malappuram.",
   path: "/contact",
 });
 
@@ -16,63 +16,47 @@ export default function ContactPage() {
   const wa = whatsappLink("Hello, The Hills by Moby. I would like to know more.");
 
   return (
-    <section className="px-6 pb-24 pt-32 md:px-12 md:pt-40 lg:px-20">
-      <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <Eyebrow>Contact</Eyebrow>
-          <h1 className="mt-6 text-[clamp(2.8rem,5.5vw,5rem)]">Let’s begin a conversation.</h1>
-          <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed">
+    <section className="relative min-h-[70vh]">
+      <Image
+        src={media.motherWindow.src}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
+      <div className="absolute inset-0 bg-[#2a2420]/45" />
+      <div className="relative z-10 mx-auto grid max-w-[1100px] gap-8 px-6 py-12 md:px-10 lg:grid-cols-12 lg:py-16">
+        <div className="text-linen lg:col-span-5">
+          <Eyebrow on="photo">Contact</Eyebrow>
+          <h1 className="mt-4 text-[clamp(2.2rem,4vw,3.4rem)]">Let’s begin a conversation.</h1>
+          <p className="mt-4 max-w-md text-[1.02rem] leading-relaxed text-linen/90">
             Whether you’re preparing to welcome your little one or simply want to know more about Moby, we’d love to
             hear from you.
           </p>
-
-          <div className="relative mt-10 aspect-[4/5] overflow-hidden rounded-xl">
-            <Image
-              src={media.forestBed.src}
-              alt={media.forestBed.alt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover"
-            />
-          </div>
-
-          <div className="mt-8 space-y-3 text-sm leading-relaxed">
-            <p>{site.location}</p>
-            {site.phone ? (
-              <p>
-                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="border-b border-gold">
-                  {site.phone}
-                </a>
-              </p>
-            ) : null}
-            {site.email ? (
-              <p>
-                <a href={`mailto:${site.email}`} className="border-b border-gold">
-                  {site.email}
-                </a>
-              </p>
-            ) : null}
-            {wa ? (
-              <p>
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="border-b border-gold">
-                  Enquire on WhatsApp
-                </a>
-              </p>
-            ) : (
-              <p className="text-plum-soft">
-                Phone, email and WhatsApp will appear here once they are confirmed. Until then, the note beside this
-                page keeps your words together.
-              </p>
-            )}
-          </div>
+          <p className="mt-6 text-sm">{site.location}</p>
+          {site.phone ? (
+            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="mt-2 block text-sm underline">
+              {site.phone}
+            </a>
+          ) : null}
+          {site.email ? (
+            <a href={`mailto:${site.email}`} className="mt-1 block text-sm underline">
+              {site.email}
+            </a>
+          ) : null}
+          {wa ? (
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm underline">
+              Enquire on WhatsApp
+            </a>
+          ) : null}
         </div>
-
-        <div className="border border-gold/50 p-6 md:p-10 lg:col-span-6 lg:col-start-7">
-          <h2 className="text-3xl">Write to us</h2>
-          <p className="mt-3 text-sm leading-relaxed text-plum-soft">
+        <div className="rounded-3xl bg-linen p-6 md:p-8 lg:col-span-7">
+          <h2 className="text-2xl">Write to us</h2>
+          <p className="mt-2 text-sm leading-relaxed text-plum-soft">
             Share a little about yourself. When our WhatsApp line is connected, this note opens a conversation there.
           </p>
-          <div className="mt-8">
+          <div className="mt-6">
             <ContactForm />
           </div>
         </div>

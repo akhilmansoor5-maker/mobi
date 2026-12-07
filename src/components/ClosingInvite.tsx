@@ -15,16 +15,16 @@ export function ClosingInvite({
   label?: string;
 }) {
   return (
-    <section className="px-6 py-20 md:px-12 md:py-28 lg:px-20">
-      <div className="mx-auto max-w-4xl border border-gold/60 px-6 py-16 text-center md:px-16 md:py-24">
-        <div className="flex justify-center">
-          <Eyebrow>{eyebrow}</Eyebrow>
+    <section className="bg-rose-deep px-6 py-14 text-linen md:px-12 md:py-16 lg:px-20">
+      <div className="mx-auto flex max-w-[1100px] flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-2xl">
+          <Eyebrow on="sage">{eyebrow}</Eyebrow>
+          <h2 className="mt-4 text-[clamp(1.9rem,3.4vw,3rem)]">{title}</h2>
+          <p className="mt-3 max-w-md text-base leading-relaxed text-linen/90">{text}</p>
         </div>
-        <h2 className="mx-auto mt-8 max-w-3xl text-[clamp(2.4rem,5vw,4.6rem)]">{title}</h2>
-        <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-plum-soft">{text}</p>
-        <div className="mt-10">
-          <Button href={href}>{label}</Button>
-        </div>
+        <Button href={href} variant="lineLight">
+          {label}
+        </Button>
       </div>
     </section>
   );
