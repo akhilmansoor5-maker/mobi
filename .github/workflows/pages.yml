@@ -34,7 +34,7 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /mobi
-          NEXT_PUBLIC_SITE_URL: https://akhilmansoor5-maker.github.io/mobi
+          NEXT_PUBLIC_SITE_URL: https://mobyhub.in
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

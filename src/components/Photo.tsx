@@ -29,7 +29,7 @@ export function Photo({
         />
       </div>
       {caption && photo.caption ? (
-        <figcaption className="mt-3 text-[0.68rem] uppercase tracking-[0.22em] text-plum-soft">
+        <figcaption className="mt-3 text-[0.68rem] uppercase tracking-[0.22em] text-plum/80">
           {photo.caption}
         </figcaption>
       ) : null}

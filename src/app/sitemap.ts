@@ -1,16 +1,17 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site";
+import { hillsNav, hubNav, site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/our-story", "/the-retreat", "/experiences", "/gallery", "/contact"];
+  const paths = ["", ...hillsNav.map((item) => item.href), ...hubNav.map((item) => item.href)];
+  const unique = [...new Set(paths)];
   const now = new Date();
 
-  return paths.map((path) => ({
-    url: path ? `${site.url}${path}` : site.url,
+  return unique.map((path) => ({
+    url: path ? `${site.url}${path.endsWith("/") ? path : `${path}/`}` : site.url,
     lastModified: now,
     changeFrequency: "monthly",
-    priority: path === "" ? 1 : 0.8,
+    priority: path === "" ? 1 : path === "/the-hills" ? 0.9 : 0.7,
   }));
 }

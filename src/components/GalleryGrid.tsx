@@ -3,18 +3,21 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
-import { gallery, type GalleryCategory } from "@/lib/media";
+import { gallery as defaultGallery, type GalleryCategory, type GalleryItem } from "@/lib/media";
 
-const filters = ["All", "Retreat", "Motherhood", "Spaces", "Moments"] as const;
-type Filter = (typeof filters)[number];
+const allFilters = ["All", "Retreat", "Motherhood", "Spaces", "Moments"] as const;
+type Filter = (typeof allFilters)[number];
 
 const aspects = ["aspect-[3/4]", "aspect-[4/5]", "aspect-square", "aspect-[5/4]", "aspect-[3/5]"];
 
-export function GalleryGrid() {
+export function GalleryGrid({ items: source = defaultGallery }: { items?: readonly GalleryItem[] }) {
   const [filter, setFilter] = useState<Filter>("All");
   const [active, setActive] = useState<number | null>(null);
+  const filters = allFilters.filter(
+    (item) => item === "All" || source.some((photo) => photo.category === item),
+  );
   const items =
-    filter === "All" ? gallery : gallery.filter((item) => item.category === (filter as GalleryCategory));
+    filter === "All" ? [...source] : source.filter((item) => item.category === (filter as GalleryCategory));
   const current = active === null ? null : items[active];
 
   useEffect(() => {
@@ -36,6 +39,7 @@ export function GalleryGrid() {
 
   return (
     <div>
+      {source.length > 0 ? (
       <div className="flex flex-wrap gap-x-6 gap-y-3" role="toolbar" aria-label="Gallery categories">
         {filters.map((item) => {
           const selected = filter === item;
@@ -57,8 +61,19 @@ export function GalleryGrid() {
           );
         })}
       </div>
+      ) : null}
 
-      <div className="masonry mt-10">
+      {source.length === 0 ? (
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {allFilters.slice(1).map((item) => (
+            <div key={item} className="flex aspect-[3/4] items-end rounded-2xl border border-sage/25 p-5">
+              <p className="text-[0.72rem] uppercase tracking-[0.2em] text-sage">{item}</p>
+            </div>
+          ))}
+        </div>
+      ) : null}
+
+      {source.length > 0 ? <div className="masonry mt-10">
         {items.map((item, index) => (
           <figure key={`${item.src}-${item.category}`} className="group">
             <button
@@ -78,18 +93,18 @@ export function GalleryGrid() {
               </div>
             </button>
             <figcaption className="mt-3 flex items-baseline justify-between gap-4">
-              <span className="text-[0.68rem] uppercase tracking-[0.18em] text-plum-soft">
+              <span className="text-[0.68rem] uppercase tracking-[0.18em] text-plum/80">
                 {item.caption}
               </span>
               <span className="text-[0.68rem] uppercase tracking-[0.18em] text-sage">{item.category}</span>
             </figcaption>
           </figure>
         ))}
-      </div>
+      </div> : null}
 
       {current ? (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#2a2420]/92 p-4 md:p-10"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-plum/92 p-4 md:p-10"
           role="dialog"
           aria-modal="true"
           aria-label={current.alt}

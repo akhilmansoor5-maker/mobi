@@ -19,18 +19,18 @@ const empty: Fields = {
   message: "",
 };
 
-function compose(fields: Fields) {
-  return `Hello, The Hills by Moby.
+function compose(fields: Fields, brand: string) {
+  return `Hello, ${brand}.
 
 Name: ${fields.name}
 Phone: ${fields.phone}
 Email: ${fields.email}
-Expected delivery: ${fields.delivery || "Not shared"}
+Expected month: ${fields.delivery || "Not shared"}
 
 ${fields.message}`;
 }
 
-export function ContactForm() {
+export function ContactForm({ brand = "The Hills by Moby" }: { brand?: string }) {
   const [fields, setFields] = useState<Fields>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
   const [note, setNote] = useState("");
@@ -61,10 +61,12 @@ export function ContactForm() {
     if (Object.keys(next).length) {
       setNote("");
       setReady("");
+      const first = (["name", "phone", "email", "message"] as const).find((key) => next[key]);
+      if (first) document.getElementById(first)?.focus();
       return;
     }
 
-    const text = compose(fields);
+    const text = compose(fields, brand);
     const wa = whatsappLink(text);
     if (wa) {
       const opened = window.open(wa, "_blank", "noopener,noreferrer");
@@ -79,7 +81,7 @@ export function ContactForm() {
 
     if (site.email) {
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-        "A note for The Hills by Moby",
+        `A note for ${brand}`,
       )}&body=${encodeURIComponent(text)}`;
       setReady(text);
       setNote("Your email app should open with this note.");
@@ -87,9 +89,7 @@ export function ContactForm() {
     }
 
     setReady(text);
-    setNote(
-      "Thank you for writing. Our direct line is still being connected, so your note is here to copy and keep.",
-    );
+    setNote("Your note is ready. Copy it and keep it with you.");
   }
 
   async function copy() {
@@ -101,8 +101,9 @@ export function ContactForm() {
     }
   }
 
+  const canHandoff = Boolean(site.whatsapp || site.email);
   const fieldClass =
-    "w-full border-b border-gold/80 bg-transparent py-3 text-base text-plum outline-none transition-colors placeholder:text-plum/40 focus:border-sage";
+    "w-full max-w-full border-b border-plum/30 bg-transparent py-3 text-base text-plum outline-none transition-colors placeholder:text-plum/40 focus:border-sage";
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-7">
@@ -147,11 +148,11 @@ export function ContactForm() {
           required
         />
       </Field>
-      <Field label="Expected delivery date (optional)" htmlFor="delivery">
+      <Field label="Expected month (optional)" htmlFor="delivery">
         <input
           id="delivery"
           name="delivery"
-          type="date"
+          type="month"
           value={fields.delivery}
           onChange={(event) => update("delivery", event.target.value)}
           className={fieldClass}
@@ -172,13 +173,13 @@ export function ContactForm() {
       </Field>
       <button
         type="submit"
-        className="inline-flex min-h-11 items-center rounded-full bg-rose-deep px-8 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-linen transition-colors hover:bg-[#8e384e]"
+        className="inline-flex min-h-11 items-center rounded-full bg-sage px-8 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-linen transition duration-300 hover:brightness-95"
       >
-        Send a note
+        {canHandoff ? "Send a note" : "Prepare your note"}
       </button>
 
       {note ? (
-        <div className="border border-gold/60 p-5" role="status">
+        <div className="border border-sage/40 p-5" role="status">
           <p className="text-sm leading-relaxed">{note}</p>
           {site.whatsapp && ready ? (
             <a
@@ -223,7 +224,7 @@ function Field({
       </label>
       {children}
       {error ? (
-        <p id={`${htmlFor}-error`} className="mt-2 text-sm text-rose-deep" role="alert">
+        <p id={`${htmlFor}-error`} className="mt-2 text-sm text-rose" role="alert">
           {error}
         </p>
       ) : null}

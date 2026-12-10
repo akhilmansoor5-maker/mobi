@@ -1,9 +1,21 @@
 import Image from "next/image";
 
+import { pendingLogos } from "@/lib/site";
+
 const files = {
   sage: { src: "/logos/logo-sage.png", width: 235, height: 346 },
-  gold: { src: "/logos/logo-gold.png", width: 240, height: 353 },
+  gold: { src: pendingLogos.allGold ?? "/logos/logo-gold.png", width: 240, height: 353 },
   rose: { src: "/logos/logo-rose.png", width: 233, height: 344 },
+  horizontal: {
+    src: pendingLogos.horizontal ?? "/logos/logo-rose.png",
+    width: pendingLogos.horizontal ? 640 : 233,
+    height: pendingLogos.horizontal ? 200 : 344,
+  },
+  mark: {
+    src: pendingLogos.favicon ?? "/logos/logo-rose.png",
+    width: pendingLogos.favicon ? 128 : 233,
+    height: pendingLogos.favicon ? 128 : 344,
+  },
 } as const;
 
 const sizes = {

@@ -15,7 +15,7 @@ export function Statement() {
           {words.map((line, lineIndex) => (
             <span
               key={line.join("-")}
-              className={`block ${lineIndex === 1 ? "mt-3 italic" : ""}`}
+              className={`block ${lineIndex === 1 ? "font-emotion mt-3" : ""}`}
             >
               {line.map((word, wordIndex) => {
                 const content = (

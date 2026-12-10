@@ -1,18 +1,31 @@
 /**
- * The Hills by Moby — site configuration
- * --------------------------------------
- * Update contact details here. Leave a field empty and it will stay hidden.
- * Do not invent phone numbers, email addresses or street addresses.
+ * Moby — site configuration
+ * -------------------------
+ * Contact details, the production domain, and stay names live here.
+ * Leave a contact field empty and it stays hidden.
+ * Do not invent phone numbers, email addresses, street addresses, or prices.
  *
  * whatsapp: digits only, international format, no plus sign.
  * Example: "919876543210"
+ *
+ * Production domain is proposed as https://mobyhub.in.
+ * Set NEXT_PUBLIC_SITE_URL to override it for a specific host.
  */
 
 type SiteConfig = {
   name: string;
   parent: string;
+  descriptor: string;
+  tagline: string;
+  promise: string;
+  closing: string;
+  positioning: string;
   url: string;
   location: string;
+  hubName: string;
+  hubPlace: string;
+  /** Opening year of the Hub. Empty until the client confirms it. Do not render while empty. */
+  hubOpenedYear: string;
   description: string;
   footerLine: string;
   phone: string;
@@ -24,11 +37,19 @@ type SiteConfig = {
 export const site: SiteConfig = {
   name: "The Hills by Moby",
   parent: "Moby",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://thehillsbymoby.com",
-  location: "Manjeri, Malappuram, Kerala",
+  descriptor: "A Moby Wellness Retreat",
+  tagline: "Rest. Restore. Rise.",
+  promise: "She is cared for, so she can care.",
+  closing: "Held in the hills. Cared for, always.",
+  positioning: "A Kerala hilltop wellness retreat",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://mobyhub.in",
+  location: "A Kerala hilltop wellness retreat",
+  hubName: "Moby Perinatal Hub",
+  hubPlace: "Manjeri, Malappuram, Kerala",
+  hubOpenedYear: "",
   description:
-    "A premium postnatal retreat in Manjeri, Malappuram, where new mothers rest, heal and find their village.",
-  footerLine: "Care for her, so she can care.",
+    "The Hills by Moby is a Kerala hilltop wellness retreat, where a mother is cared for so she can care.",
+  footerLine: "She is cared for, so she can care.",
   /** Display phone, for example "+91 00000 00000". Leave empty to hide. */
   phone: "",
   /** Email address. Leave empty to hide. */
@@ -36,17 +57,137 @@ export const site: SiteConfig = {
   /** WhatsApp number, digits only. Leave empty until the line is confirmed. */
   whatsapp: "",
   /** Full Instagram profile URL. Leave empty to hide the link. */
-  instagram: "",
+  instagram: "https://www.instagram.com/mobyperinatalhub/",
 } as const;
 
-export const nav = [
-  { href: "/", label: "Home" },
-  { href: "/our-story", label: "Our Story" },
-  { href: "/the-retreat", label: "The Retreat" },
-  { href: "/experiences", label: "Experiences" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/contact", label: "Contact" },
+export const values = [
+  {
+    name: "Nurture",
+    text: "Care that begins with her.",
+  },
+  {
+    name: "Grace",
+    text: "Warm, assured, and never rushed.",
+  },
+  {
+    name: "Trust",
+    text: "Kept quietly, from one mother to the next.",
+  },
+  {
+    name: "Roots",
+    text: "The prasavaraksha tradition, held on a hilltop.",
+  },
 ] as const;
+
+/**
+ * Gem Collection. Publish `days` and `price` only after the client confirms them.
+ * Null values are not rendered.
+ */
+export const stays: { name: string; days: number | null; price: string | null }[] = [
+  { name: "Pearl", days: null, price: null },
+  { name: "Rose Quartz", days: null, price: null },
+  { name: "Emerald", days: null, price: null },
+  { name: "Diamond", days: null, price: null },
+];
+
+/** Floors of The Hills, from the ground upward. No room lists are attached. */
+export const floors = [
+  { name: "The Garden", level: "Ground" },
+  { name: "The Grove", level: "First" },
+  { name: "The Midstream", level: "Third" },
+  { name: "The Sky", level: "Top" },
+] as const;
+
+/** Named stays of accommodation. Amenities, sizes, and prices stay unpublished. */
+export const suites = [{ name: "Grand Suite" }, { name: "Premier Suite" }] as const;
+
+export const departments = [
+  {
+    name: "MoChef",
+    line: "Where Chef Meets Mother.",
+    text: "The kitchen of The Hills. Amma’s Recipe, and dining on the roof.",
+    tone: "sage" as const,
+  },
+  {
+    name: "Atmosphere",
+    line: "Two Hearts, One Atmosphere.",
+    text: "The spa. Rituals include The First Bath and The Mother’s Rest.",
+    tone: "linen" as const,
+  },
+  {
+    name: "Fresh Fabrics",
+    line: "Cared for, down to the last thread.",
+    text: "Laundry held to a baby-safe standard.",
+    tone: "rose" as const,
+  },
+  {
+    name: "The Welcome Team",
+    line: "The first smile, the last goodbye.",
+    text: "Front office, administration, security, and transport.",
+    tone: "welcome" as const,
+  },
+] as const;
+
+/**
+ * Approved logo exports that are not in the project yet.
+ * Set `src` when the file is added. Do not redraw the artwork in code.
+ */
+export const pendingLogos = {
+  horizontal: null as string | null,
+  allGold: null as string | null,
+  favicon: null as string | null,
+};
+
+export const parentNav = [
+  { href: "/the-hills", label: "The Hills" },
+  { href: "/perinatal-hub", label: "Perinatal Hub" },
+] as const;
+
+export const hillsNav = [
+  { href: "/the-hills", label: "Home" },
+  { href: "/the-hills/our-story", label: "Our Story" },
+  { href: "/the-hills/the-retreat", label: "The Retreat" },
+  { href: "/the-hills/experiences", label: "Experiences" },
+  { href: "/the-hills/gallery", label: "Gallery" },
+  { href: "/the-hills/contact", label: "Contact" },
+] as const;
+
+export const hubNav = [
+  { href: "/perinatal-hub", label: "Home" },
+  { href: "/perinatal-hub/services", label: "Care" },
+  { href: "/perinatal-hub/facilities", label: "Facilities" },
+  { href: "/perinatal-hub/team", label: "Care team" },
+  { href: "/perinatal-hub/gallery", label: "Gallery" },
+  { href: "/perinatal-hub/contact", label: "Contact" },
+] as const;
+
+/**
+ * The scope’s second branch. No name, place, copy, or photographs have been supplied.
+ * `published` stays false so these paths are not built, linked, or added to the public sitemap.
+ */
+export const secondBranch = {
+  published: false,
+  name: "Second branch",
+  routes: [
+    "/second-branch",
+    "/second-branch/services",
+    "/second-branch/residential-care",
+    "/second-branch/facilities",
+    "/second-branch/gallery",
+    "/second-branch/contact",
+  ],
+} as const;
+
+export const legacyRoutes = [
+  { from: "/our-story", to: "/the-hills/our-story" },
+  { from: "/the-retreat", to: "/the-hills/the-retreat" },
+  { from: "/experiences", to: "/the-hills/experiences" },
+  { from: "/gallery", to: "/the-hills/gallery" },
+  { from: "/contact", to: "/the-hills/contact" },
+] as const;
+
+/** @deprecated Use hillsNav. Kept so older imports still resolve to The Hills. */
+export const nav = hillsNav;
 
 export function whatsappLink(text?: string) {
   if (!site.whatsapp) return "";

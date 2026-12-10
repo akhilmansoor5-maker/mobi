@@ -1,15 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Poppins } from "next/font/google";
-import { Footer } from "@/components/Footer";
-import { Navigation } from "@/components/Navigation";
-import { site } from "@/lib/site";
+import { Cormorant_Garamond, DM_Sans, Fraunces, Gayathri } from "next/font/google";
+import { pendingLogos, site } from "@/lib/site";
 import "./globals.css";
 
-const display = Poppins({
+const display = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-poppins",
+  weight: "600",
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const emotion = Fraunces({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-fraunces-face",
   display: "swap",
 });
 
@@ -20,8 +25,19 @@ const sans = DM_Sans({
   display: "swap",
 });
 
+const malayalam = Gayathri({
+  subsets: ["malayalam"],
+  weight: "400",
+  variable: "--font-gayathri",
+  display: "swap",
+});
+
+const title = "Moby";
+const description =
+  "Moby is the village around a new mother. The Hills by Moby is a Kerala hilltop wellness retreat. Moby Perinatal Hub is in Manjeri.";
+
 export const viewport: Viewport = {
-  themeColor: "#E8DACB",
+  themeColor: "#46604C",
   width: "device-width",
   initialScale: 1,
 };
@@ -29,57 +45,58 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "The Hills by Moby | A Premium Postnatal Retreat in Kerala",
-    template: "%s | The Hills by Moby",
+    default: title,
   },
-  description: site.description,
-  applicationName: site.name,
-  alternates: { canonical: "/" },
+  description,
+  applicationName: "Moby",
   openGraph: {
-    title: "The Hills by Moby | A Premium Postnatal Retreat in Kerala",
-    description: site.description,
+    title,
+    description,
     url: "/",
-    siteName: site.name,
+    siteName: "Moby",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "/images/window-mother.jpg", alt: "A mother holding her baby beside a sunlit window" }],
+    images: [{ url: "/logos/logo-rose.png", alt: "The Hills by Moby" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Hills by Moby | A Premium Postnatal Retreat in Kerala",
-    description: site.description,
-    images: ["/images/window-mother.jpg"],
+    title,
+    description,
+    images: ["/logos/logo-rose.png"],
   },
   icons: {
-    icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logos/logo-sage.png`,
-    apple: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logos/logo-sage.png`,
+    icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${pendingLogos.favicon ?? "/logos/logo-rose.png"}`,
+    apple: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${pendingLogos.favicon ?? "/logos/logo-rose.png"}`,
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const jsonLd: Record<string, unknown> = {
+  const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: site.name,
-    alternateName: "Moby",
+    name: "Moby",
     url: site.url,
-    description: site.description,
-    logo: `${site.url}/logos/logo-sage.png`,
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: site.location,
-    },
-    parentOrganization: {
-      "@type": "Organization",
-      name: "Moby",
-    },
+    logo: `${site.url}/logos/logo-rose.png`,
+    description,
+    areaServed: { "@type": "AdministrativeArea", name: "Kerala" },
+    subOrganization: [
+      {
+        "@type": "Organization",
+        name: site.name,
+        description: site.description,
+        url: `${site.url}/the-hills`,
+      },
+      {
+        "@type": "Organization",
+        name: site.hubName,
+        url: `${site.url}/perinatal-hub`,
+        areaServed: site.hubPlace,
+      },
+    ],
   };
 
-  if (site.email) jsonLd.email = site.email;
-  if (site.phone) jsonLd.telephone = site.phone;
-
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en-IN" className={`${display.variable} ${emotion.variable} ${sans.variable} ${malayalam.variable}`}>
       <body className="font-sans antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a
@@ -88,9 +105,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Navigation />
         <main id="main">{children}</main>
-        <Footer />
       </body>
     </html>
   );

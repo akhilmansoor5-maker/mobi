@@ -6,3 +6,5 @@ tsconfig.tsbuildinfo
 *.log
 .env*
 .vercel
+# Larger than GitHub's 100 MB file limit. Kept locally.
+DOCS/THE HILLS BY MOBY _ BRAND BOOK.pdf
