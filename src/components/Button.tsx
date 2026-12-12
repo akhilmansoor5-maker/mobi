@@ -2,10 +2,10 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 const variants = {
-  sage: "bg-sage text-linen hover:brightness-95",
+  sage: "bg-sage text-linen hover:bg-sage hover:brightness-110",
   linen: "bg-linen text-sage hover:brightness-95",
-  line: "border border-sage text-sage hover:bg-sage hover:text-linen",
-  lineLight: "border border-linen/80 text-linen hover:bg-linen hover:text-plum",
+  line: "border border-sage/70 text-sage hover:bg-sage hover:text-linen",
+  lineLight: "border border-linen/70 text-linen hover:bg-linen hover:text-plum",
 } as const;
 
 export function Button({
@@ -26,7 +26,7 @@ export function Button({
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
-      className={`inline-flex min-h-11 items-center justify-center rounded-full px-7 py-3 text-[0.72rem] font-medium uppercase tracking-[0.18em] transition duration-300 ${variants[variant]} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center rounded-full px-7 py-3 text-[0.72rem] font-medium uppercase tracking-[0.18em] transition-all duration-300 hover:-translate-y-0.5 motion-reduce:transform-none ${variants[variant]} ${className}`}
     >
       {children}
     </Link>

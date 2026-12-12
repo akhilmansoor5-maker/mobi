@@ -1,114 +1,46 @@
 # Website QA report
 
-Audit date: 9 Dec 2026. No site files were changed.
+Redesign review: 11 Dec 2026. Local preview: `http://localhost:3000`. Canonical host in the build: `https://mobyhub.in`.
 
-Checked in the browser at 1440px, 768px, and 390px against the brand book, the scope PDF, the 9 Dec draft review, the colour sheet, the logo files, and the decisions approved in this project. Local preview: `http://localhost:3000`. Canonical host in the build: `https://mobyhub.in`.
+Checked in the browser at 1440px, 1024px, 768px, and 390px after the visual redesign. `npx tsc --noEmit` passes. `npx next build` completes as a static export of 23 routes.
 
-## What is in good shape
+## What changed
 
-- Three separate experiences exist. `/` introduces both brands and gives The Hills the large share of the first screen. The Hub is a sage panel beside it on desktop, and below it on a phone.
-- The Hills and the Hub do not share a menu. Each has its own header, pages, and footer. A “Moby” link in those footers returns to the parent.
-- Place names match the approved decision. Friends are in Malabar. The Hub is in Manjeri. The Hills is a Kerala hilltop wellness retreat. The opening year is not published.
-- Type matches the 2026 book on the pages that were measured: Cormorant Garamond 600 for headings, Fraunces Italic for Rest. Restore. Rise. and emotional lines, DM Sans for body and navigation. `lang` is `en-IN`.
-- Colours in the theme are the official hexes. Buttons are Forest Sage with Warm Linen. Emotional bands are Moby Rose. The unapproved darkened rose is gone. Photo scrims are Deep Rose-Plum.
-- The promise “She is cared for, so she can care.” is in the footers. “Held in the hills. Cared for, always.” stays on The Hills. The parent and the Hub do not use that Hills sign-off as their own.
-- Home values are Nurture, Grace, Trust, and Roots. Gem names are Pearl, Rose Quartz, Emerald, and Diamond, with no days and no prices.
-- Old Hills addresses still open and continue to the new paths. Checked: `/our-story`, `/the-retreat`, `/contact`. Those compatibility pages are `noindex` and point their canonical URL at the new path.
-- The public sitemap lists the parent, six Hills URLs, and six Hub URLs. It does not list the old paths or the second branch.
-- At 390px, 768px, and 1440px the measured pages did not overflow sideways. The phone menu button is sage on the linen parent and Hub bars, and linen on the sage Hills bar. After opening the parent menu, the control reads Close and the links are The Hills, Perinatal Hub, and Enter The Hills.
-- The enquiry form still validates, asks for an expected month, and, with no WhatsApp number or email in `src/lib/site.ts`, offers the note to copy. It does not pretend to send.
+- The header is compact: 56px on a phone, 64px from tablet width. The approved stacked logo is cropped to the arch and figure, so the mark is larger without the wordmark repeating beside it. The artwork is not redrawn.
+- The Hills and the Hub both show Moby and the other brand in the header from tablet width, and under “Elsewhere at Moby” in the phone and laptop menu. Footers repeat those two routes. A visitor is not held inside one brand.
+- Below 1280px the page links move into the menu, because the full Hills bar does not fit on one line at laptop width. Moby and the other brand stay visible on the bar from 768px.
+- Heroes are shorter and centred: eyebrow, tagline, heading, and actions.
+- The footer is Warm Linen with a Soft Gold rule, so a Forest Sage invitation no longer runs into a sage footer. The home link is omitted from the footer list because the logo already returns there.
+- Parent home: dominant Forest Sage block for The Hills, a smaller gold-edged block for the Hub, numbered value cards joined by arrows, and the promise centred on Moby Rose.
+- The Hills home: “When a baby is born, a mother is born too.” is the lead statement. Values use the same numbered progression. The Gem Collection heading stays on one line at desktop width, with four cards in a row and a separate ground for each stay. The closing line sits in a rounded sage panel, separated from the footer by linen.
+- Our Story: four generational beats in an alternating column, the question centred in Moby Rose, the friends photograph given a full band, and the Hub and the next chapter as two unequal panels in rose and plum rather than matching boxes.
+- The Retreat: gem cards, four floor cards stepped upward as a climb, and two suite panels that lift on hover. No stay length, price, or amenity is shown.
+- Experiences: MoChef on Forest Sage, Atmosphere on Warm Linen with Soft Gold, Fresh Fabrics on Moby Rose, and The Welcome Team on Deep Rose-Plum. No department illustration was invented.
+- Galleries use three columns on desktop, consistent captions, and colour fields marked “Photography to come” only when a row would otherwise be short. The Hills gallery has three approved close-detail frames, so no empty field is shown there.
+- Hub home, Care, Facilities, Care team, and Gallery now use the areas named in the Hub scope, without treatments, room counts, names, or qualifications. Contact pages keep the same form and its validation, under a centred hero.
+- Cards lift slightly, images ease in on hover, and sections fade up on scroll. `prefers-reduced-motion` turns the lift and drift off. Fraunces is set upright.
 
-## Critical
+## Checked
 
-1. **Stock photographs are still doing the work of the property.**  
-   The parent hero, the Hills hero, Our Story, The Retreat, Experiences, and the Hills gallery use the same royalty-free set. In the gallery, tea-mist frames (`tea-fog.jpg`, `munnar-mist.jpg`) and the tiled house are filed under the category Retreat. The house caption is “The architecture of home.” The 9 Dec review said not to launch on stock, and not to let tea estates be read as the retreat. Alt text describes the pictures honestly. The category and captions do not.
+- Every public route returned 200 after the redesign, including the old Hills addresses, which still continue to the new paths.
+- The sitemap lists the parent, six Hills URLs, and six Hub URLs. It does not list the second branch.
+- No sideways overflow at 390, 768, 1024, or 1440 on the pages measured. `scrollWidth` sits about 10px under the viewport because of the scrollbar.
+- The phone menu opens over the page. It previously collapsed to the height of the header, because the blurred bar made the header the containing block for the fixed panel. The blur was removed.
+- An empty Hills enquiry still shows the existing validation messages: name, phone, email, and message.
+- The gallery lightbox opens, and closes from its own control.
+- The unpublished second branch is still absent from navigation and from the sitemap.
 
-2. **An enquiry still cannot reach Moby.**  
-   Phone, email, WhatsApp, and Instagram are empty, which is correct. Submit on both contact pages can only copy the note. The scope and the review require a working WhatsApp or mail path before launch.
+## Still dependent on Moby
 
-## High priority
+- Property photographs, the hero film, and photographs of the Manjeri house.
+- Logo masters: horizontal lockup, all-gold stacked mark, square favicon. The Hills header still uses `logo-gold.png`, whose figure prints linen rather than Soft Gold.
+- Phone, email, and WhatsApp. Until one is set, the enquiry form can only prepare the note.
+- Stay lengths and prices, opening year, founder names, team qualifications, testimonials, maps, Malayalam copy, and department illustrations.
+- Instagram was reviewed and not used. The graphic posts use a retired palette, and the remaining posts are a named family’s announcement. See `ASSET-INVENTORY.md`.
 
-1. **The Hills logo on Forest Sage is still not the approved all-gold master.**  
-   Header, footer, and the small mark use `logo-gold.png`. Its figure is linen, not Soft Gold. The name beside it is set in type, so the brand is readable, including at 390px where the mark is about 34×50px. The horizontal lockup and the square arch-and-figure favicon from the brand book are not in the project. The favicon is the stacked rose file. The unapproved sage logo is no longer in the header or the favicon.
+## Still true from the earlier audit
 
-2. **Experiences is not the four departments.**  
-   The page is still five abstract themes: motherhood and care, rest, mother and baby, community, and wellness. The brand book’s MoChef, Atmosphere, Fresh Fabrics, and The Welcome Team are absent.
-
-3. **The Retreat does not yet show the hill.**  
-   Gem names are present. Floor names from the book are not: The Garden, The Grove, The Midstream, The Sky. There is no prasavaraksha line in the hero beyond the Roots value on the home page. Grand Suite 401 is correctly absent, because it was only a door-plate example.
-
-4. **Hub subpages are public notes about missing content.**  
-   Care, Facilities, Care team, and Gallery say that services, rooms, names, and photographs have not been supplied. That avoids invention. It is not language a guest should meet. These routes should stay unpublished, or be rewritten to the known story only, until Moby provides the facts.
-
-5. **The parent hero says the same thing twice.**  
-   Under the heading, the line is “A Moby Wellness Retreat. A Kerala hilltop wellness retreat.” Both phrases are approved. Together they read as a repeat.
-
-## Medium priority
-
-1. **The scope’s Manjeri residential-care section has no page.**  
-   The approved Hub routes are home, care, facilities, team, gallery, and contact. Residential care is listed only under the unpublished second branch. The scope still asks for stay experience, mother care, baby care, meals, maps, and a branch selector. The parent split covers the selector. Maps, meals, and a residential page do not exist, and should not be invented.
-
-2. **Audiences from the brand book are not on the site.**  
-   The mother, the husband, and her mother or mother-in-law are not introduced. Testimonials are correctly absent. No consented quotes were supplied.
-
-3. **Small Warm Linen text on Moby Rose is below comfortable contrast.**  
-   Large lines on the rose bands are the approved emotional pairing. Supporting sentences on those bands are smaller. Linen on `#C25E78` is about 3:1. Sage buttons on those bands are the readable control. This matches the decision to refuse a darkened rose. It is still a reading problem for the smaller line.
-
-4. **Tablet width uses the phone menu.**  
-   At 768px the desktop links are hidden and the Menu control is shown, because the full bar starts at 1024px. Nothing overflowed. A portrait tablet does not see The Hills and the Hub as a visible pair until the menu opens.
-
-5. **Compatibility routes are not HTTP redirects.**  
-   `/our-story`, `/the-retreat`, `/experiences`, `/gallery`, and `/contact` refresh to the Hills paths and are marked `noindex`. A static GitHub Pages export cannot send a 301. The preview at `/mobi` still resolves these paths. When `mobyhub.in` can redirect, these should become permanent redirects.
-
-6. **Structured data is one parent record on every page.**  
-   It names Moby, The Hills, and the Hub, with Kerala as the area, and no street, phone, or geo. That is the right limit. Hills pages do not yet have their own description in the graph beyond that shared record.
-
-7. **“Heal” is still in guest-facing Hills lines.**  
-   The home band still says “Your space to heal.” The story still says a mother could “rest, heal and be looked after.” The approved tagline is Rest. Restore. Rise.
-
-8. **Gayathri is loaded and unused.**  
-   There is no Malayalam line to set in it. Inventing one would be wrong. The book still expects Malayalam once copy is given.
-
-## Minor improvements
-
-1. The theme colour is Forest Sage on every page, including the linen parent header.
-2. The Hills descriptor under the logo is hidden below 640px, so a phone sees the name and not “A Moby Wellness Retreat” in the bar.
-3. Soft Gold remains a hairline and a gem-card border. It is not used for body text. That matches the book.
-4. The parent footer and the Hub footer correctly omit the Hills logo. They are type only.
-5. The second branch is unpublished. `/second-branch` shows the not-found page. Its routes, including residential care, are recorded in `src/lib/site.ts` and in `WEBSITE-SITEMAP.md`, and they are absent from `sitemap.xml`.
-6. Gallery lightbox, skip link, and the month field on the form still behave.
-
-## Page readiness
-
-Ready for a client to review structure and approved wording. Not ready to launch while the photographs are stock.
-
-| Page | Review the structure | Still needs development before approval as finished |
-| --- | --- | --- |
-| `/` Parent | Yes. Hills leads, Hub is the second door. | Replace the hero photograph. Shorten the repeated retreat line. |
-| `/the-hills` | Yes. Values, tagline, promise, and place names are in place. | Real photography. The “heal” line. |
-| `/the-hills/our-story` | Yes. Malabar, then Manjeri, no year, no invented names. | Real photography. |
-| `/the-hills/the-retreat` | Gem names are ready to review. | Floors, the hilltop and prasavaraksha line in full, real rooms. No durations until confirmed. |
-| `/the-hills/experiences` | No. | Replace the five themes with the four departments when their lines are confirmed for the page. |
-| `/the-hills/gallery` | No. | Remove stock filed as the retreat. Wait for the property shoot. |
-| `/the-hills/contact` | The form is ready to review. | A confirmed WhatsApp number or email, and a map only after a pin exists. |
-| `/perinatal-hub` | Yes, as a short true account of Manjeri. | Photographs and any service facts Moby supplies. |
-| `/perinatal-hub/services` | No. | Do not show the “not published” paragraph to guests. Add only supplied care. |
-| `/perinatal-hub/facilities` | No. | Same. No invented rooms. |
-| `/perinatal-hub/team` | The Malabar origin is safe. The “names are not published” line is not. | Real people only with permission. |
-| `/perinatal-hub/gallery` | No. | An empty statement is honest and not a gallery yet. |
-| `/perinatal-hub/contact` | The form and the Manjeri line are safe. | A real Hub number, address, and map. |
-| Second branch | Correctly absent. | Entirely, after a name and content exist. |
-| Old Hills URLs | They work. | Replace the refresh with a 301 on the production host. |
-
-## Documents still ahead of the site
-
-These are not mistakes in the routing. They are content the documents ask for and the build does not yet have.
-
-- All-gold logo, horizontal lockup, square favicon.
-- Property photographs, the “Hills by Moby with BGM” film, and uniform pictures. None of these files are in `DOCS`.
-- Floor names, four departments, three audiences, and a Malayalam line.
-- Stay lengths and any public price, after the client picks the brand book or the unseen price poster.
-- Opening year, founder names, team qualifications, testimonials, street addresses, and hours.
-- The scope’s second branch, maps, and residential-care detail.
-
-No further changes were made. Implementation waits on approval.
+- Photographs in use are licensed stand-ins of mothers and babies, or of landscape. They are not presented as rooms of The Hills or of the Hub.
+- Compatibility routes refresh to the Hills paths, because a static export cannot send a 301.
+- Gayathri is loaded and unused until Malayalam copy is supplied.
+- Linen text on Moby Rose is about 3:1. Rose is used for large centred lines, not for small supporting text.

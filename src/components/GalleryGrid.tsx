@@ -8,7 +8,8 @@ import { gallery as defaultGallery, type GalleryCategory, type GalleryItem } fro
 const allFilters = ["All", "Retreat", "Motherhood", "Spaces", "Moments"] as const;
 type Filter = (typeof allFilters)[number];
 
-const aspects = ["aspect-[3/4]", "aspect-[4/5]", "aspect-square", "aspect-[5/4]", "aspect-[3/5]"];
+/** Palette grounds for the slots still waiting on approved photography. */
+const waitingGrounds = ["bg-rose/12 border-rose/35", "bg-sage/12 border-sage/35", "bg-gold/25 border-gold/55"];
 
 export function GalleryGrid({ items: source = defaultGallery }: { items?: readonly GalleryItem[] }) {
   const [filter, setFilter] = useState<Filter>("All");
@@ -19,6 +20,8 @@ export function GalleryGrid({ items: source = defaultGallery }: { items?: readon
   const items =
     filter === "All" ? [...source] : source.filter((item) => item.category === (filter as GalleryCategory));
   const current = active === null ? null : items[active];
+  // Holds the row to a full three on desktop while the shoot is outstanding.
+  const waiting = Math.max(0, (3 - (items.length % 3)) % 3);
 
   useEffect(() => {
     if (active === null) return;
@@ -39,41 +42,35 @@ export function GalleryGrid({ items: source = defaultGallery }: { items?: readon
 
   return (
     <div>
-      {source.length > 0 ? (
-      <div className="flex flex-wrap gap-x-6 gap-y-3" role="toolbar" aria-label="Gallery categories">
-        {filters.map((item) => {
-          const selected = filter === item;
-          return (
-            <button
-              key={item}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => {
-                setFilter(item);
-                setActive(null);
-              }}
-              className={`border-b pb-1 text-[0.72rem] uppercase tracking-[0.2em] transition-colors ${
-                selected ? "border-gold text-sage" : "border-transparent text-plum/70 hover:text-plum"
-              }`}
-            >
-              {item}
-            </button>
-          );
-        })}
-      </div>
-      ) : null}
-
-      {source.length === 0 ? (
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {allFilters.slice(1).map((item) => (
-            <div key={item} className="flex aspect-[3/4] items-end rounded-2xl border border-sage/25 p-5">
-              <p className="text-[0.72rem] uppercase tracking-[0.2em] text-sage">{item}</p>
-            </div>
-          ))}
+      {filters.length > 2 ? (
+        <div
+          className="flex flex-wrap justify-center gap-x-7 gap-y-3"
+          role="toolbar"
+          aria-label="Gallery categories"
+        >
+          {filters.map((item) => {
+            const selected = filter === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => {
+                  setFilter(item);
+                  setActive(null);
+                }}
+                className={`border-b pb-1 text-[0.68rem] uppercase tracking-[0.24em] transition-colors ${
+                  selected ? "border-gold text-sage" : "border-transparent text-plum/70 hover:text-plum"
+                }`}
+              >
+                {item}
+              </button>
+            );
+          })}
         </div>
       ) : null}
 
-      {source.length > 0 ? <div className="masonry mt-10">
+      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => (
           <figure key={`${item.src}-${item.category}`} className="group">
             <button
@@ -82,25 +79,36 @@ export function GalleryGrid({ items: source = defaultGallery }: { items?: readon
               className="block w-full text-left"
               aria-label={`Open photograph: ${item.alt}`}
             >
-              <div className={`relative overflow-hidden rounded-xl ${aspects[index % aspects.length]}`}>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem]">
                 <Image
                   src={item.src}
                   alt=""
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="drift object-cover"
                 />
               </div>
             </button>
-            <figcaption className="mt-3 flex items-baseline justify-between gap-4">
-              <span className="text-[0.68rem] uppercase tracking-[0.18em] text-plum/80">
-                {item.caption}
-              </span>
-              <span className="text-[0.68rem] uppercase tracking-[0.18em] text-sage">{item.category}</span>
+            <figcaption className="mt-4 flex items-baseline justify-between gap-4">
+              <span className="font-serif text-[1.15rem] leading-none">{item.caption}</span>
+              <span className="text-[0.64rem] uppercase tracking-[0.22em] text-sage">{item.category}</span>
             </figcaption>
           </figure>
         ))}
-      </div> : null}
+
+        {Array.from({ length: waiting }).map((_, index) => (
+          <div key={`waiting-${index}`} className="group">
+            <div
+              className={`flex aspect-[4/5] items-end rounded-[1.25rem] border p-6 ${
+                waitingGrounds[index % waitingGrounds.length]
+              }`}
+            >
+              <span className="h-3.5 w-3.5 rotate-45 border border-gold" aria-hidden="true" />
+            </div>
+            <p className="mt-4 text-[0.64rem] uppercase tracking-[0.22em] text-plum/50">Photography to come</p>
+          </div>
+        ))}
+      </div>
 
       {current ? (
         <div
@@ -110,18 +118,9 @@ export function GalleryGrid({ items: source = defaultGallery }: { items?: readon
           aria-label={current.alt}
           onClick={() => setActive(null)}
         >
-          <div
-            className="relative flex w-full max-w-5xl flex-col"
-            onClick={(event) => event.stopPropagation()}
-          >
+          <div className="relative flex w-full max-w-5xl flex-col" onClick={(event) => event.stopPropagation()}>
             <div className="relative aspect-[4/5] w-full sm:aspect-[16/10]">
-              <Image
-                src={current.src}
-                alt={current.alt}
-                fill
-                sizes="100vw"
-                className="object-contain"
-              />
+              <Image src={current.src} alt={current.alt} fill sizes="100vw" className="object-contain" />
             </div>
             <p className="mt-4 text-center text-sm text-linen">{current.caption}</p>
             <button

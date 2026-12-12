@@ -9,6 +9,19 @@ import { hillsNav, site } from "@/lib/site";
 
 type Item = { href: string; label: string };
 
+/** Links out of the current brand, so no page is a dead end. */
+const elsewhere: Record<"hills" | "hub" | "parent", readonly Item[]> = {
+  hills: [
+    { href: "/", label: "Moby" },
+    { href: "/perinatal-hub", label: "Perinatal Hub" },
+  ],
+  hub: [
+    { href: "/", label: "Moby" },
+    { href: "/the-hills", label: "The Hills" },
+  ],
+  parent: [],
+};
+
 function normalize(path: string) {
   if (!path) return "/";
   const trimmed = path.replace(/\/$/, "");
@@ -29,18 +42,17 @@ export function Navigation({
   items = hillsNav,
   cta = { href: "/the-hills/contact", label: "Plan your stay" },
   wordmark = site.name,
-  descriptor = site.descriptor,
 }: {
   variant?: "hills" | "hub" | "parent";
   homeHref?: string;
   items?: readonly Item[];
   cta?: { href: string; label: string } | null;
   wordmark?: string;
-  descriptor?: string;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const hills = variant === "hills";
+  const switcher = elsewhere[variant];
 
   useEffect(() => {
     setOpen(false);
@@ -62,31 +74,21 @@ export function Navigation({
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const bar = hills ? "bg-sage text-linen" : "border-b border-sage/20 bg-linen text-plum";
-  const linkIdle = hills ? "border-transparent text-linen/75 hover:text-linen" : "border-transparent text-plum/70 hover:text-plum";
-  const linkActive = hills ? "border-gold text-linen" : "border-sage text-sage";
-  const menuButton = hills
-    ? "text-linen ring-linen/80"
-    : "text-sage ring-sage/40";
+  // No backdrop-filter here: it would make the header the containing block for
+  // the fixed mobile panel, collapsing it to the height of the bar.
+  const bar = hills ? "bg-sage text-linen" : "border-b border-sage/15 bg-linen text-plum";
+  const linkIdle = hills ? "border-transparent text-linen/70 hover:text-linen" : "border-transparent text-plum/65 hover:text-plum";
+  const linkActive = hills ? "border-gold text-linen" : "border-gold text-sage";
+  const quiet = hills ? "text-linen/60 hover:text-linen" : "text-plum/55 hover:text-plum";
 
   return (
     <header className={`sticky top-0 z-50 ${bar}`}>
-      <div className="relative z-50 mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-4 px-4 md:h-[4.75rem] md:px-8">
-        <Link href={homeHref} className="relative z-10 flex min-w-0 shrink items-center gap-3" aria-label={`${wordmark}, home`}>
-          <Logo variant={hills ? "gold" : "rose"} size="sm" priority className="shrink-0" />
-          <span className="min-w-0">
-            <span className={`block truncate font-serif leading-none ${hills ? "text-[1.02rem] text-linen sm:text-[1.2rem]" : "text-[1.35rem] text-plum"}`}>
-              {wordmark}
-            </span>
-            {descriptor ? (
-              <span className={`font-emotion block truncate leading-tight ${hills ? "hidden text-[0.95rem] text-linen sm:block" : "text-[0.95rem] text-rose"}`}>
-                {descriptor}
-              </span>
-            ) : null}
-          </span>
+      <div className="relative z-50 mx-auto flex h-14 max-w-[1500px] items-center gap-5 px-5 md:h-16 md:px-8">
+        <Link href={homeHref} className="relative z-10 flex items-center" aria-label={`${wordmark}, home`}>
+          <Logo variant={hills ? "gold" : "rose"} size="sm" crop priority alt="" />
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <nav className="ml-auto hidden items-center gap-5 xl:flex xl:gap-6" aria-label="Primary">
           {items.map((item) => {
             const active = activeItem(pathname, item.href, homeHref);
             return (
@@ -94,7 +96,7 @@ export function Navigation({
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`border-b pb-0.5 text-[0.72rem] uppercase tracking-[0.18em] transition-colors duration-300 ${
+                className={`whitespace-nowrap border-b pb-0.5 text-[0.68rem] uppercase tracking-[0.18em] transition-colors duration-300 ${
                   active ? linkActive : linkIdle
                 }`}
               >
@@ -104,11 +106,28 @@ export function Navigation({
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        {switcher.length > 0 ? (
+          <nav
+            className={`ml-auto hidden items-center gap-4 md:flex xl:ml-0 xl:border-l xl:pl-5 ${hills ? "border-linen/25" : "border-sage/20"}`}
+            aria-label="Elsewhere at Moby"
+          >
+            {switcher.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`whitespace-nowrap text-[0.68rem] uppercase tracking-[0.18em] transition-colors duration-300 ${quiet}`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        ) : null}
+
+        <div className={`flex items-center gap-3 ${switcher.length > 0 ? "ml-3" : "ml-auto"}`}>
           {cta ? (
             <Link
               href={cta.href}
-              className={`hidden min-h-11 items-center rounded-full px-6 text-[0.72rem] font-medium uppercase tracking-[0.18em] transition duration-300 hover:brightness-95 lg:inline-flex ${
+              className={`hidden min-h-9 items-center whitespace-nowrap rounded-full px-5 text-[0.68rem] font-medium uppercase tracking-[0.16em] transition duration-300 hover:brightness-95 xl:inline-flex ${
                 hills ? "bg-linen text-sage" : "bg-sage text-linen"
               }`}
             >
@@ -117,19 +136,21 @@ export function Navigation({
           ) : null}
           <button
             type="button"
-            className={`inline-flex h-11 items-center gap-2 rounded-full px-2 ring-1 lg:hidden ${menuButton}`}
+            className={`inline-flex h-10 items-center gap-2 rounded-full px-3 ring-1 xl:hidden ${switcher.length > 0 ? "ml-auto md:ml-0" : "ml-auto"} ${
+              hills ? "text-linen ring-linen/70" : "text-sage ring-sage/35"
+            }`}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-            <span className="pr-1 text-[0.72rem] uppercase tracking-[0.16em]">{open ? "Close" : "Menu"}</span>
+            {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            <span className="text-[0.66rem] uppercase tracking-[0.16em]">{open ? "Close" : "Menu"}</span>
           </button>
         </div>
       </div>
 
       {open ? (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-linen lg:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-14 z-40 overflow-y-auto bg-linen md:top-16 xl:hidden">
           <nav className="flex min-h-full flex-col justify-center gap-5 px-8 py-10" aria-label="Mobile">
             {items.map((item) => {
               const active = activeItem(pathname, item.href, homeHref);
@@ -138,16 +159,30 @@ export function Navigation({
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`text-[0.95rem] uppercase tracking-[0.22em] ${active ? "text-sage" : "text-plum"}`}
+                  className={`font-serif text-[1.6rem] leading-none ${active ? "text-sage" : "text-plum"}`}
                 >
                   {item.label}
                 </Link>
               );
             })}
+
+            {switcher.length > 0 ? (
+              <div className="mt-6 border-t border-sage/20 pt-6">
+                <p className="text-[0.66rem] uppercase tracking-[0.22em] text-gold">Elsewhere at Moby</p>
+                <div className="mt-4 flex flex-col gap-3">
+                  {switcher.map((item) => (
+                    <Link key={item.href} href={item.href} className="font-serif text-[1.3rem] text-plum">
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
             {cta ? (
               <Link
                 href={cta.href}
-                className="mt-6 inline-flex min-h-11 w-fit items-center rounded-full bg-sage px-7 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-linen"
+                className="mt-6 inline-flex min-h-11 w-fit items-center rounded-full bg-sage px-7 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-linen"
               >
                 {cta.label}
               </Link>

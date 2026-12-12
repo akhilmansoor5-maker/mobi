@@ -19,18 +19,20 @@ export default function HubLayout({ children }: { children: React.ReactNode }) {
         homeHref="/perinatal-hub"
         items={hubNav}
         wordmark={site.hubName}
-        descriptor={site.hubPlace}
         cta={{ href: "/perinatal-hub/contact", label: "Write to the Hub" }}
       />
       {children}
       <Footer
         items={hubNav}
+        elsewhere={[
+          { href: "/", label: "Moby" },
+          { href: "/the-hills", label: "The Hills by Moby" },
+        ]}
         showLogo
         title={site.hubName}
-        descriptor=""
         detail={site.hubPlace}
         homeHref="/perinatal-hub"
-        closing=""
+        closing="Care that begins with her."
       />
     </>
   );

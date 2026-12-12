@@ -1,4 +1,9 @@
+import { Button } from "@/components/Button";
+import { CinematicHero } from "@/components/CinematicHero";
 import { Eyebrow } from "@/components/Eyebrow";
+import { PlaceImage } from "@/components/PlaceImage";
+import { Reveal } from "@/components/Reveal";
+import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -9,21 +14,91 @@ export const metadata = pageMeta({
   siteName: site.hubName,
 });
 
+/** Role groups named in the Hub scope. Names and qualifications stay with Moby. */
+const groups = [
+  {
+    name: "Doctors and specialists",
+    line: "Medical care, quietly close by.",
+    ground: "bg-sage/15 border-sage/40",
+  },
+  {
+    name: "Nursing and care team",
+    line: "The hands she sees each day.",
+    ground: "bg-rose/15 border-rose/40",
+  },
+];
+
 export default function HubTeamPage() {
   return (
-    <article className="px-6 py-14 md:px-12 md:py-20 lg:px-16">
-      <div className="mx-auto max-w-[800px]">
-        <Eyebrow>Care team</Eyebrow>
-        <h1 className="mt-4 text-[clamp(2.4rem,4.5vw,4rem)]">Women who came together to care for women.</h1>
-        <div className="mt-6 space-y-4 text-[1.05rem] leading-relaxed">
-          <p>The founders were friends in Malabar who simply loved being together.</p>
-          <p>
-            They knew the care new mothers once received at home, because they had seen it in their sisters, their
-            neighbours, and sometimes in their own lives. In Malabar, where women stepping into business is still
-            uncommon, they began together.
-          </p>
-        </div>
-      </div>
-    </article>
+    <>
+      <CinematicHero photo={media.twoWomen} eyebrow="Care team" title="Women who came together to care for women.">
+        <p className="mx-auto max-w-lg text-[1.05rem] leading-relaxed">
+          The care at Moby was begun by friends, and it is still carried by people who know her name.
+        </p>
+      </CinematicHero>
+
+      <section className="px-6 pb-16 pt-20 md:px-12 md:pt-24 lg:px-16">
+        <Reveal className="mx-auto grid max-w-[1300px] gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="group relative aspect-[4/5] overflow-hidden rounded-[2rem] sm:aspect-[16/10] lg:col-span-6 lg:aspect-[4/5]">
+            <PlaceImage
+              photo={media.motherHold}
+              className="drift object-[center_30%]"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+            />
+          </div>
+          <div className="lg:col-span-6">
+            <Eyebrow>The founders</Eyebrow>
+            <h2 className="mt-5 text-[clamp(1.8rem,3vw,2.6rem)]">Friends in Malabar, who began it together.</h2>
+            <div className="mt-6 space-y-4 text-[1.05rem] leading-relaxed">
+              <p>The founders were friends in Malabar who simply loved being together.</p>
+              <p>
+                They knew the care new mothers once received at home, because they had seen it in their sisters, their
+                neighbours, and sometimes in their own lives. In Malabar, where women stepping into business is still
+                uncommon, they began together.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      <section className="px-6 pb-20 md:px-12 lg:px-16">
+        <ul className="mx-auto grid max-w-[1300px] gap-5 md:grid-cols-2">
+          {groups.map((group, index) => (
+            <li key={group.name} className="h-full">
+              <Reveal delay={index * 0.08} className="h-full">
+                <article
+                  className={`lift group flex h-full min-h-[14rem] flex-col justify-between gap-10 rounded-[2rem] border px-7 py-10 hover:border-gold md:px-9 md:py-12 ${group.ground}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="block h-3.5 w-3.5 rotate-45 border border-gold transition-transform duration-500 group-hover:rotate-[135deg]"
+                  />
+                  <div>
+                    <h3 className="font-serif text-[clamp(1.5rem,2.2vw,2rem)] leading-tight">{group.name}</h3>
+                    <p className="mt-3 text-[1.02rem] leading-relaxed text-plum/80">{group.line}</p>
+                  </div>
+                </article>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="px-6 pb-24 md:px-12 lg:px-16">
+        <Reveal className="mx-auto max-w-[1300px] rounded-[2rem] bg-plum px-7 py-14 text-center text-linen md:px-16 md:py-16">
+          <div className="mx-auto max-w-xl">
+            <h2 className="text-[clamp(1.7rem,2.8vw,2.4rem)]">Ask us who would be with you.</h2>
+            <p className="mt-5 text-[1.02rem] leading-relaxed text-linen/85">
+              Write to the Hub and we will tell you about the team who would look after you in Manjeri.
+            </p>
+            <div className="mt-9 flex justify-center">
+              <Button href="/perinatal-hub/contact" variant="linen">
+                Write to the Hub
+              </Button>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+    </>
   );
 }

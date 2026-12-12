@@ -12,8 +12,8 @@ const display = Cormorant_Garamond({
 
 const emotion = Fraunces({
   subsets: ["latin"],
-  weight: "400",
-  style: "italic",
+  weight: "500",
+  style: "normal",
   variable: "--font-fraunces-face",
   display: "swap",
 });
@@ -46,6 +46,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: title,
+    template: `%s | ${title}`,
   },
   description,
   applicationName: "Moby",

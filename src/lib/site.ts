@@ -83,11 +83,11 @@ export const values = [
  * Gem Collection. Publish `days` and `price` only after the client confirms them.
  * Null values are not rendered.
  */
-export const stays: { name: string; days: number | null; price: string | null }[] = [
-  { name: "Pearl", days: null, price: null },
-  { name: "Rose Quartz", days: null, price: null },
-  { name: "Emerald", days: null, price: null },
-  { name: "Diamond", days: null, price: null },
+export const stays: { name: string; days: number | null; price: string | null; line: string }[] = [
+  { name: "Pearl", days: null, price: null, line: "A softer beginning." },
+  { name: "Rose Quartz", days: null, price: null, line: "Time to be held." },
+  { name: "Emerald", days: null, price: null, line: "The signature stay." },
+  { name: "Diamond", days: null, price: null, line: "The complete prasavaraksha." },
 ];
 
 /** Floors of The Hills, from the ground upward. No room lists are attached. */
@@ -127,6 +127,21 @@ export const departments = [
     tone: "welcome" as const,
   },
 ] as const;
+
+/**
+ * Areas of care named in the Hub website scope. Names only, with a plain line
+ * about what the area means. No treatments, durations, staffing or medical
+ * claims are added until Moby supplies them.
+ */
+export const hubCare = [
+  { name: "Pregnancy and maternity", line: "The months before, with someone paying attention." },
+  { name: "Postnatal", line: "The weeks after, taken at her pace." },
+  { name: "Mother and baby wellness", line: "Both of them, looked after together." },
+  { name: "Residential care", line: "A stay in Manjeri, where she is not on her own." },
+] as const;
+
+/** Facility areas named in the Hub scope. Names only until photographs and detail arrive. */
+export const hubFacilities = ["Rooms", "Dining", "Care and treatment areas", "Common facilities"] as const;
 
 /**
  * Approved logo exports that are not in the project yet.

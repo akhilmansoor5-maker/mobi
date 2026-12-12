@@ -11,11 +11,10 @@ export default function NotFound() {
       homeHref="/"
       items={parentNav}
       wordmark="Moby"
-      descriptor=""
-      cta={{ href: "/the-hills", label: "Enter The Hills" }}
+      cta={{ href: "/the-hills/contact", label: "Plan your stay" }}
     />
     <div className="flex min-h-[80svh] flex-col items-center justify-center px-6 text-center">
-      <Eyebrow>A quiet wrong turn</Eyebrow>
+      <Eyebrow center>A quiet wrong turn</Eyebrow>
       <h1 className="mt-6 max-w-3xl text-[clamp(2.8rem,6vw,5rem)]">This path doesn’t lead anywhere.</h1>
       <p className="mt-6 max-w-md text-plum">
         The page you were hoping for has moved, or it was never on this map.
