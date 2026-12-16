@@ -6,6 +6,7 @@ import { CinematicHero } from "@/components/CinematicHero";
 import { Eyebrow } from "@/components/Eyebrow";
 import { PlaceImage } from "@/components/PlaceImage";
 import { Reveal } from "@/components/Reveal";
+import { SwipeRail } from "@/components/SwipeRail";
 import { media, type Photo } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 import { hubCare, site } from "@/lib/site";
@@ -108,32 +109,67 @@ export default function HubHomePage() {
           </p>
         </Reveal>
 
-        <ul className="mx-auto mt-10 grid max-w-[1300px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {hubCare.map((item, index) => (
-            <li key={item.name} className="h-full">
-              <Reveal delay={index * 0.08} className="h-full">
-                <Link
-                  href="/perinatal-hub/services"
-                  className="lift group relative flex h-full min-h-[16rem] flex-col justify-end overflow-hidden rounded-[1.5rem] text-linen"
-                >
-                  <PlaceImage
-                    photo={carePhotos[index]}
-                    className="drift transition duration-700 group-hover:scale-[1.04] motion-reduce:transform-none"
-                    sizes="(min-width: 1024px) 25vw, 50vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-sage/80 via-sage/40 to-transparent" aria-hidden="true" />
-                  <span className="relative z-10 px-5 pb-6 pt-16">
-                    <span className="font-serif text-[1.3rem] leading-none text-gold">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="mt-3 font-serif text-[1.4rem] leading-tight">{item.name}</h3>
-                    <p className="mt-2 text-[0.95rem] leading-relaxed text-linen/90">{item.line}</p>
+        <div className="mx-auto mt-10 max-w-[1300px]">
+          <SwipeRail
+            hint="Swipe areas of care"
+            desktop={
+              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {hubCare.map((item, index) => (
+                  <li key={item.name} className="h-full">
+                    <Reveal delay={index * 0.08} className="h-full">
+                      <Link
+                        href="/perinatal-hub/services"
+                        className="lift group relative flex h-full min-h-[16rem] flex-col justify-end overflow-hidden rounded-[1.5rem] text-linen"
+                      >
+                        <PlaceImage
+                          photo={carePhotos[index]}
+                          className="drift transition duration-700 group-hover:scale-[1.04] motion-reduce:transform-none"
+                          sizes="(min-width: 1024px) 25vw, 50vw"
+                        />
+                        <div
+                          className="absolute inset-0 bg-gradient-to-t from-sage/80 via-sage/40 to-transparent"
+                          aria-hidden="true"
+                        />
+                        <span className="relative z-10 px-5 pb-6 pt-16">
+                          <span className="font-serif text-[1.3rem] leading-none text-gold">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <h3 className="mt-3 font-serif text-[1.4rem] leading-tight">{item.name}</h3>
+                          <p className="mt-2 text-[0.95rem] leading-relaxed text-linen/90">{item.line}</p>
+                        </span>
+                      </Link>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            }
+          >
+            {hubCare.map((item, index) => (
+              <Link
+                key={item.name}
+                href="/perinatal-hub/services"
+                className="lift group relative flex h-full min-h-[16rem] flex-col justify-end overflow-hidden rounded-[1.5rem] text-linen"
+              >
+                <PlaceImage
+                  photo={carePhotos[index]}
+                  className="drift transition duration-700 group-hover:scale-[1.04] motion-reduce:transform-none"
+                  sizes="85vw"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-sage/80 via-sage/40 to-transparent"
+                  aria-hidden="true"
+                />
+                <span className="relative z-10 px-5 pb-6 pt-16">
+                  <span className="font-serif text-[1.3rem] leading-none text-gold">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
-                </Link>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+                  <h3 className="mt-3 font-serif text-[1.4rem] leading-tight">{item.name}</h3>
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-linen/90">{item.line}</p>
+                </span>
+              </Link>
+            ))}
+          </SwipeRail>
+        </div>
       </section>
 
       <section className="px-6 pb-16 md:px-12 lg:px-16">

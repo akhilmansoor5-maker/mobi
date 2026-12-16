@@ -1,10 +1,11 @@
 import { Eyebrow } from "@/components/Eyebrow";
 import { Reveal } from "@/components/Reveal";
+import { SwipeRail } from "@/components/SwipeRail";
 import { values } from "@/lib/site";
 
 /**
  * Nurture → Grace → Trust → Roots as a connected care cycle.
- * Desktop: circular lifecycle. Mobile: stacked cards on the same path.
+ * Desktop: circular lifecycle. Mobile: swipeable value cards.
  */
 export function ValueFlow({
   eyebrow,
@@ -21,25 +22,22 @@ export function ValueFlow({
         <h2 className="mt-4 text-[clamp(1.7rem,5vw,2.9rem)] sm:mt-5">{title}</h2>
       </Reveal>
 
-      {/* Mobile / tablet: vertical cycle */}
-      <ol className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:mt-12 sm:gap-4 lg:hidden">
-        {values.map((item, index) => (
-          <li key={item.name}>
-            <Reveal delay={index * 0.06}>
-              <article className="lift rounded-[1.5rem] border border-sage/25 bg-sage/[0.06] px-6 py-7 text-center">
-                <p className="font-serif text-[1.4rem] leading-none text-gold">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-4 font-serif text-[1.7rem] leading-none">{item.name}</h3>
-                <p className="mt-3 text-[0.98rem] leading-relaxed text-plum/80">{item.text}</p>
-              </article>
-            </Reveal>
-            {index < values.length - 1 ? (
-              <div className="mx-auto my-1 flex h-6 w-px justify-center bg-gold/60" aria-hidden="true" />
-            ) : null}
-          </li>
-        ))}
-      </ol>
+      <div className="mx-auto mt-8 max-w-[1300px] lg:hidden">
+        <SwipeRail until="lg" hint="Swipe through values">
+          {values.map((item, index) => (
+            <article
+              key={item.name}
+              className="lift h-full rounded-[1.5rem] border border-sage/25 bg-sage/[0.06] px-6 py-8 text-center"
+            >
+              <p className="font-serif text-[1.4rem] leading-none text-gold">
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <h3 className="mt-4 font-serif text-[1.7rem] leading-none">{item.name}</h3>
+              <p className="mt-3 text-[0.98rem] leading-relaxed text-plum/80">{item.text}</p>
+            </article>
+          ))}
+        </SwipeRail>
+      </div>
 
       {/* Desktop: circular lifecycle */}
       <div className="relative mx-auto mt-16 hidden aspect-square max-w-[640px] lg:block">

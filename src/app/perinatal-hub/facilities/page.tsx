@@ -3,6 +3,7 @@ import { CinematicHero } from "@/components/CinematicHero";
 import { Eyebrow } from "@/components/Eyebrow";
 import { PlaceImage } from "@/components/PlaceImage";
 import { Reveal } from "@/components/Reveal";
+import { SwipeRail } from "@/components/SwipeRail";
 import { media, type Photo } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 import { hubFacilities, site } from "@/lib/site";
@@ -32,31 +33,61 @@ export default function HubFacilitiesPage() {
           </p>
         </Reveal>
 
-        <ul className="mx-auto mt-12 grid max-w-[1300px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {hubFacilities.map((name, index) => (
-            <li key={name} className="h-full">
-              <Reveal delay={index * 0.08} className="h-full">
-                <article className="lift group relative flex aspect-[3/4] h-full flex-col justify-end overflow-hidden rounded-[1.5rem] text-linen">
-                  <PlaceImage
-                    photo={facilityPhotos[index]}
-                    className="drift transition duration-700 group-hover:scale-[1.04] motion-reduce:transform-none"
-                    sizes="(min-width: 1024px) 25vw, 50vw"
-                  />
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-sage/90 via-sage/50 to-sage/15"
-                    aria-hidden="true"
-                  />
-                  <div className="relative z-10 px-6 py-7">
-                    <p className="font-serif text-[1.25rem] leading-none text-gold">
-                      {String(index + 1).padStart(2, "0")}
-                    </p>
-                    <h3 className="mt-4 font-serif text-[clamp(1.4rem,2vw,1.75rem)] leading-tight">{name}</h3>
-                  </div>
-                </article>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+        <div className="mx-auto mt-12 max-w-[1300px]">
+          <SwipeRail
+            hint="Swipe facilities"
+            desktop={
+              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {hubFacilities.map((name, index) => (
+                  <li key={name} className="h-full">
+                    <Reveal delay={index * 0.08} className="h-full">
+                      <article className="lift group relative flex aspect-[3/4] h-full flex-col justify-end overflow-hidden rounded-[1.5rem] text-linen">
+                        <PlaceImage
+                          photo={facilityPhotos[index]}
+                          className="drift transition duration-700 group-hover:scale-[1.04] motion-reduce:transform-none"
+                          sizes="(min-width: 1024px) 25vw, 50vw"
+                        />
+                        <div
+                          className="absolute inset-0 bg-gradient-to-t from-sage/90 via-sage/50 to-sage/15"
+                          aria-hidden="true"
+                        />
+                        <div className="relative z-10 px-6 py-7">
+                          <p className="font-serif text-[1.25rem] leading-none text-gold">
+                            {String(index + 1).padStart(2, "0")}
+                          </p>
+                          <h3 className="mt-4 font-serif text-[clamp(1.4rem,2vw,1.75rem)] leading-tight">{name}</h3>
+                        </div>
+                      </article>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            }
+          >
+            {hubFacilities.map((name, index) => (
+              <article
+                key={name}
+                className="lift group relative flex aspect-[3/4] h-full flex-col justify-end overflow-hidden rounded-[1.5rem] text-linen"
+              >
+                <PlaceImage
+                  photo={facilityPhotos[index]}
+                  className="drift transition duration-700 group-hover:scale-[1.04] motion-reduce:transform-none"
+                  sizes="85vw"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-sage/90 via-sage/50 to-sage/15"
+                  aria-hidden="true"
+                />
+                <div className="relative z-10 px-6 py-7">
+                  <p className="font-serif text-[1.25rem] leading-none text-gold">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-4 font-serif text-[clamp(1.4rem,2vw,1.75rem)] leading-tight">{name}</h3>
+                </div>
+              </article>
+            ))}
+          </SwipeRail>
+        </div>
       </section>
 
       <section className="px-6 pb-16 md:px-12 lg:px-16">

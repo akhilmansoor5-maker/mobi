@@ -126,7 +126,7 @@ export function LogoLockup({
   className?: string;
 }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 sm:gap-3 ${className}`}>
+    <span className={`inline-flex max-w-full items-center gap-2 sm:gap-3 ${className}`}>
       <Mark variant={variant} size={size} crop priority={priority} className="" alt="" />
       <span className="flex min-w-0 flex-col justify-center leading-none">
         {subtitle ? (
@@ -136,7 +136,7 @@ export function LogoLockup({
         ) : null}
         <span
           className={`font-serif font-semibold uppercase tracking-[0.06em] text-plum ${
-            subtitle ? "mt-1 text-[1.05rem] sm:text-[1.2rem]" : "text-[1.35rem] leading-none sm:text-[1.55rem]"
+            subtitle ? "mt-1 text-[1.05rem] sm:text-[1.2rem]" : "text-[1.2rem] leading-none sm:text-[1.55rem]"
           }`}
         >
           {title}
