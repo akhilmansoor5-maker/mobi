@@ -18,9 +18,11 @@ export function HomeHero() {
       focus="object-[center_35%]"
     >
       <p className="text-[1.05rem] leading-relaxed">{site.positioning}.</p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Button href="/the-hills/contact">Plan your stay</Button>
-        <Button href="/the-hills/our-story" variant="lineLight">
+      <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+        <Button href="/the-hills/contact" className="w-full max-w-xs sm:w-auto">
+          Plan your stay
+        </Button>
+        <Button href="/the-hills/our-story" variant="lineLight" className="w-full max-w-xs sm:w-auto">
           Our Story
         </Button>
       </div>

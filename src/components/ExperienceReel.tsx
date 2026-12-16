@@ -35,8 +35,8 @@ const tones = {
 
 export function ExperienceReel() {
   return (
-    <div className="px-6 md:px-12 lg:px-16">
-      <div className="mx-auto grid max-w-[1300px] gap-4 pb-4 sm:grid-cols-2">
+    <div className="px-5 sm:px-6 md:px-12 lg:px-16">
+      <div className="mx-auto grid max-w-[1300px] gap-3 pb-4 sm:grid-cols-2 sm:gap-4">
         {departments.map((item, index) => {
           const numeral = String(index + 1).padStart(2, "0");
           const tone = tones[item.tone];

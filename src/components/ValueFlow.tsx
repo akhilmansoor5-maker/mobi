@@ -15,14 +15,14 @@ export function ValueFlow({
   tone?: "linen" | "sage";
 }) {
   return (
-    <section className="px-6 py-16 md:px-12 md:py-20 lg:px-16">
+    <section className="px-5 py-12 sm:px-6 md:px-12 md:py-20 lg:px-16">
       <Reveal className="mx-auto max-w-2xl text-center">
         <Eyebrow center>{eyebrow}</Eyebrow>
-        <h2 className="mt-5 text-[clamp(1.9rem,3.4vw,2.9rem)]">{title}</h2>
+        <h2 className="mt-4 text-[clamp(1.7rem,5vw,2.9rem)] sm:mt-5">{title}</h2>
       </Reveal>
 
       {/* Mobile / tablet: vertical cycle */}
-      <ol className="mx-auto mt-12 flex max-w-md flex-col gap-4 lg:hidden">
+      <ol className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:mt-12 sm:gap-4 lg:hidden">
         {values.map((item, index) => (
           <li key={item.name}>
             <Reveal delay={index * 0.06}>

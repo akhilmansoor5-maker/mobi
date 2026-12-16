@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { Logo } from "@/components/Logo";
+import { LogoLockup } from "@/components/Logo";
 import { hillsNav, site } from "@/lib/site";
 
 type Item = { href: string; label: string };
@@ -40,6 +40,7 @@ export function Navigation({
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   void variant;
+  void wordmark;
 
   useEffect(() => {
     setOpen(false);
@@ -61,7 +62,6 @@ export function Navigation({
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // Shared linen header across all experiences so heroes are not edged by a sage bar.
   const linkIdle = "border-transparent text-plum/90 hover:text-plum";
   const linkActive = "border-gold text-sage";
   const linkClass =
@@ -69,10 +69,9 @@ export function Navigation({
 
   return (
     <header className="sticky top-0 z-50 border-b border-sage/15 bg-linen text-plum">
-      <div className="relative z-50 mx-auto flex h-14 max-w-[1500px] items-center gap-3 px-4 md:h-[3.75rem] md:gap-4 md:px-6 lg:px-8">
-        {/* Logo always returns to the parent Moby homepage. */}
-        <Link href="/" className="relative z-10 flex shrink-0 items-center" aria-label="Moby, home">
-          <Logo variant="rose" size="xs" priority alt="Moby" />
+      <div className="relative z-50 mx-auto flex h-16 max-w-[1500px] items-center gap-3 px-4 md:h-[4.25rem] md:gap-4 md:px-6 lg:px-8">
+        <Link href="/" className="relative z-10 min-w-0 shrink" aria-label="Moby, home">
+          <LogoLockup variant="rose" size="sm" priority title="Moby" />
         </Link>
 
         <nav className="ml-auto hidden items-center gap-3 lg:flex xl:gap-5" aria-label="Primary">
@@ -91,7 +90,7 @@ export function Navigation({
           })}
         </nav>
 
-        <div className="flex items-center gap-2 lg:ml-2">
+        <div className="ml-auto flex items-center gap-2 lg:ml-2">
           {cta ? (
             <Link
               href={cta.href}
@@ -102,7 +101,7 @@ export function Navigation({
           ) : null}
           <button
             type="button"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-sage ring-1 ring-sage/30 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-sage ring-1 ring-sage/30 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -114,8 +113,11 @@ export function Navigation({
       </div>
 
       {open ? (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-14 z-40 overflow-y-auto bg-linen md:top-[3.75rem] lg:hidden">
-          <nav className="flex min-h-full flex-col justify-center gap-5 px-8 py-10" aria-label="Mobile">
+        <div
+          id="mobile-menu"
+          className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-linen md:top-[4.25rem] lg:hidden"
+        >
+          <nav className="flex min-h-full flex-col gap-1 px-6 py-8" aria-label="Mobile">
             {items.map((item) => {
               const active = activeItem(pathname, item.href, homeHref);
               return (
@@ -123,8 +125,8 @@ export function Navigation({
                   key={`${item.href}-${item.label}`}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`font-serif text-[1.65rem] font-medium uppercase leading-none tracking-[0.04em] ${
-                    active ? "text-sage" : "text-plum"
+                  className={`rounded-xl px-3 py-3.5 font-serif text-[1.45rem] font-medium uppercase leading-none tracking-[0.03em] ${
+                    active ? "bg-sage/10 text-sage" : "text-plum"
                   }`}
                 >
                   {item.label}
@@ -135,7 +137,7 @@ export function Navigation({
             {cta ? (
               <Link
                 href={cta.href}
-                className="mt-6 inline-flex min-h-11 w-fit items-center rounded-full bg-sage px-7 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-linen"
+                className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-sage px-7 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-linen"
               >
                 {cta.label}
               </Link>

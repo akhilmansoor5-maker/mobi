@@ -62,30 +62,32 @@ export default function ParentPage() {
         <p className="text-[1.05rem] leading-relaxed text-linen/90">
           The Hills by Moby, and Moby Perinatal Hub in Manjeri.
         </p>
-        <div className="mt-8 flex justify-center">
-          <Button href="/contact">Enquire</Button>
+        <div className="mt-6 flex justify-center sm:mt-8">
+          <Button href="/contact" className="w-full max-w-xs sm:w-auto">
+            Enquire
+          </Button>
         </div>
       </CinematicHero>
 
-      <section className="px-6 pb-8 pt-12 md:px-12 md:pb-10 md:pt-14 lg:px-16">
+      <section className="px-5 pb-8 pt-10 sm:px-6 md:px-12 md:pb-10 md:pt-14 lg:px-16">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 className="text-[clamp(2rem,3.6vw,3.1rem)] leading-tight">
+          <h2 className="text-[clamp(1.85rem,6vw,3.1rem)] leading-tight">
             When a baby is born,
             <span className="mt-1 block text-rose">a mother is born too.</span>
           </h2>
-          <div className="mx-auto mt-7 h-px w-12 bg-gold" aria-hidden="true" />
-          <p className="mt-7 text-lg leading-relaxed text-plum/85">
+          <div className="mx-auto mt-6 h-px w-12 bg-gold sm:mt-7" aria-hidden="true" />
+          <p className="mt-6 text-base leading-relaxed text-plum/85 sm:mt-7 sm:text-lg">
             The world gathers for the baby. Moby gathers for her — through two experiences under one brand.
           </p>
         </Reveal>
       </section>
 
-      <section className="px-5 pb-12 md:px-10 md:pb-14 lg:px-16">
-        <div className="mx-auto grid max-w-[1300px] gap-5 lg:grid-cols-2">
+      <section className="px-4 pb-10 sm:px-5 md:px-10 md:pb-14 lg:px-16">
+        <div className="mx-auto grid max-w-[1300px] gap-4 sm:gap-5 lg:grid-cols-2">
           <Reveal>
             <Link
               href="/the-hills"
-              className="lift group relative flex min-h-[20rem] flex-col justify-end overflow-hidden rounded-[2rem] text-linen md:min-h-[24rem]"
+              className="lift group relative flex min-h-[18rem] flex-col justify-end overflow-hidden rounded-[1.5rem] text-linen sm:min-h-[20rem] sm:rounded-[2rem] md:min-h-[24rem]"
             >
               <PlaceImage
                 photo={media.mist}
@@ -93,15 +95,15 @@ export default function ParentPage() {
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-sage/75 via-sage/35 to-transparent" aria-hidden="true" />
-              <div className="relative z-10 px-7 pb-9 pt-24 md:px-10">
-                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-gold">
+              <div className="relative z-10 px-5 pb-7 pt-20 sm:px-7 sm:pb-9 sm:pt-24 md:px-10">
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-gold sm:text-[0.7rem]">
                   A Moby Wellness Retreat
                 </p>
-                <h3 className="mt-3 text-[clamp(1.9rem,3vw,2.6rem)] leading-tight">The Hills by Moby</h3>
-                <p className="mt-3 max-w-sm text-[1.02rem] leading-relaxed text-linen/90">
+                <h3 className="mt-3 text-[clamp(1.7rem,5vw,2.6rem)] leading-tight">The Hills by Moby</h3>
+                <p className="mt-3 max-w-sm text-[0.98rem] leading-relaxed text-linen/90 sm:text-[1.02rem]">
                   {site.positioning}. {site.tagline}
                 </p>
-                <span className="mt-7 inline-flex min-h-10 items-center rounded-full bg-linen px-6 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-sage">
+                <span className="mt-6 inline-flex min-h-10 items-center rounded-full bg-linen px-5 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-sage sm:mt-7 sm:px-6 sm:text-[0.7rem]">
                   Enter The Hills
                 </span>
               </div>
@@ -111,7 +113,7 @@ export default function ParentPage() {
           <Reveal delay={0.08}>
             <Link
               href="/perinatal-hub"
-              className="lift group relative flex min-h-[20rem] flex-col justify-end overflow-hidden rounded-[2rem] text-linen md:min-h-[24rem]"
+              className="lift group relative flex min-h-[18rem] flex-col justify-end overflow-hidden rounded-[1.5rem] text-linen sm:min-h-[20rem] sm:rounded-[2rem] md:min-h-[24rem]"
             >
               <PlaceImage
                 photo={media.bedTogether}
@@ -119,13 +121,15 @@ export default function ParentPage() {
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-plum/70 via-plum/30 to-transparent" aria-hidden="true" />
-              <div className="relative z-10 px-7 pb-9 pt-24 md:px-10">
-                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-gold">Manjeri, Malappuram</p>
-                <h3 className="mt-3 text-[clamp(1.9rem,3vw,2.6rem)] leading-tight">Moby Perinatal Hub</h3>
-                <p className="mt-3 max-w-sm text-[1.02rem] leading-relaxed text-linen/90">
+              <div className="relative z-10 px-5 pb-7 pt-20 sm:px-7 sm:pb-9 sm:pt-24 md:px-10">
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-gold sm:text-[0.7rem]">
+                  Manjeri, Malappuram
+                </p>
+                <h3 className="mt-3 text-[clamp(1.7rem,5vw,2.6rem)] leading-tight">Moby Perinatal Hub</h3>
+                <p className="mt-3 max-w-sm text-[0.98rem] leading-relaxed text-linen/90 sm:text-[1.02rem]">
                   The first home of Moby&apos;s care — where a new mother could rest and be looked after.
                 </p>
-                <span className="mt-7 inline-flex min-h-10 items-center rounded-full bg-linen px-6 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-sage">
+                <span className="mt-6 inline-flex min-h-10 items-center rounded-full bg-linen px-5 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-sage sm:mt-7 sm:px-6 sm:text-[0.7rem]">
                   Visit the Hub
                 </span>
               </div>

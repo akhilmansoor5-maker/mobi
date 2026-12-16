@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/Logo";
+import { LogoLockup } from "@/components/Logo";
 import { hillsNav, site } from "@/lib/site";
 
 type Item = { href: string; label: string };
@@ -31,20 +31,20 @@ export function Footer({
 
   return (
     <footer className="border-t border-gold/50 bg-linen text-plum">
-      <div className="mx-auto flex max-w-[1300px] flex-col gap-10 px-6 py-12 md:flex-row md:items-start md:justify-between md:px-10">
+      <div className="mx-auto flex max-w-[1300px] flex-col gap-8 px-5 py-10 sm:px-6 md:flex-row md:items-start md:justify-between md:gap-10 md:px-10 md:py-12">
         <div>
           <Link href="/" aria-label="Moby, home" className="inline-flex">
             {showLogo ? (
-              <Logo variant="rose" size="sm" alt="Moby" />
+              <LogoLockup variant="rose" size="sm" title="Moby" />
             ) : (
               <span className="font-serif text-2xl leading-none">{title}</span>
             )}
           </Link>
-          {closing ? <p className="mt-5 max-w-xs font-serif text-[1.35rem] leading-snug">{closing}</p> : null}
+          {closing ? <p className="mt-4 max-w-xs font-serif text-[1.25rem] leading-snug sm:mt-5 sm:text-[1.35rem]">{closing}</p> : null}
           {detail ? <p className="mt-3 max-w-xs text-sm leading-relaxed text-plum/75">{detail}</p> : null}
         </div>
 
-        <div className="flex flex-wrap gap-x-16 gap-y-8">
+        <div className="flex flex-wrap gap-x-12 gap-y-8 sm:gap-x-16">
           <nav aria-label="Footer">
             <ul className="space-y-2.5">
               {links.map((item) => (
@@ -97,7 +97,7 @@ export function Footer({
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1300px] px-6 pb-8 md:px-10">
+      <div className="mx-auto max-w-[1300px] px-5 pb-8 sm:px-6 md:px-10">
         <p className="border-t border-sage/15 pt-5 text-xs tracking-[0.08em] text-plum/60">
           © {year} {title}
         </p>

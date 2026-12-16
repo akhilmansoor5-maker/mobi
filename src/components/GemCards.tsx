@@ -29,14 +29,14 @@ export function GemCards({
   href?: string;
 }) {
   return (
-    <section className="px-6 py-14 md:px-12 md:py-16 lg:px-16">
+    <section className="px-5 py-10 sm:px-6 md:px-12 md:py-16 lg:px-16">
       <Reveal className="mx-auto max-w-3xl text-center">
         <Eyebrow center>{eyebrow}</Eyebrow>
-        <h2 className="mt-5 text-[clamp(1.9rem,3.2vw,3rem)] lg:whitespace-nowrap">{title}</h2>
-        {intro ? <p className="mx-auto mt-4 max-w-xl text-[1.05rem] leading-relaxed">{intro}</p> : null}
+        <h2 className="mt-4 text-[clamp(1.7rem,5vw,3rem)] sm:mt-5 lg:whitespace-nowrap">{title}</h2>
+        {intro ? <p className="mx-auto mt-3 max-w-xl text-[1rem] leading-relaxed sm:mt-4 sm:text-[1.05rem]">{intro}</p> : null}
       </Reveal>
 
-      <ul className="mx-auto mt-10 grid max-w-[1300px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mx-auto mt-8 grid max-w-[1300px] gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         {stays.map((stay, index) => {
           const ground = grounds[index];
           return (

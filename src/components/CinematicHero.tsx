@@ -35,11 +35,10 @@ export function CinematicHero({
       }`}
     >
       <PlaceImage photo={photo} priority sizes="100vw" className={focus} />
-      {/* Neutral dark wash only — no green / sage tint on hero images. */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/30 to-black/15" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-black/20" />
       <div
-        className={`relative z-10 w-full px-6 md:px-12 lg:px-16 ${
-          centered ? "py-16 text-center md:py-20" : "pb-14 pt-28"
+        className={`relative z-10 w-full px-5 md:px-12 lg:px-16 ${
+          centered ? "py-14 text-center sm:py-16 md:py-20" : "pb-12 pt-24 sm:pb-14 sm:pt-28"
         }`}
       >
         <div className={centered ? "mx-auto max-w-3xl" : ""}>
@@ -47,17 +46,21 @@ export function CinematicHero({
             {eyebrow}
           </Eyebrow>
           {tagline ? (
-            <p className="mt-6 font-serif text-[clamp(1.5rem,2.4vw,2.1rem)] text-linen/90">{tagline}</p>
+            <p className="mt-4 font-serif text-[clamp(1.25rem,3.5vw,2.1rem)] text-linen/90 sm:mt-6">
+              {tagline}
+            </p>
           ) : null}
           <h1
-            className={`text-[clamp(2.6rem,5vw,4.6rem)] text-linen ${tagline ? "mt-3" : "mt-5"} ${
-              centered ? "mx-auto" : "max-w-4xl"
-            }`}
+            className={`text-[clamp(2rem,8vw,4.6rem)] leading-[1.08] text-linen ${
+              tagline ? "mt-2 sm:mt-3" : "mt-4 sm:mt-5"
+            } ${centered ? "mx-auto" : "max-w-4xl"}`}
           >
             {title}
           </h1>
           {children ? (
-            <div className={`mt-6 text-linen ${centered ? "mx-auto max-w-xl" : "max-w-xl"}`}>{children}</div>
+            <div className={`mt-5 text-[0.98rem] text-linen sm:mt-6 sm:text-[1.05rem] ${centered ? "mx-auto max-w-xl" : "max-w-xl"}`}>
+              {children}
+            </div>
           ) : null}
         </div>
       </div>
