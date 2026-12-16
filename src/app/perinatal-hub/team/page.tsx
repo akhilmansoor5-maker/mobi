@@ -34,8 +34,6 @@ export default function HubTeamPage() {
         photo={media.twoWomen}
         eyebrow="Care team"
         title="Women who came together to care for women."
-        height="tall"
-        tone="sage"
       >
         <p className="mx-auto max-w-lg text-[1.05rem] leading-relaxed">
           The care at Moby was begun by friends, and it is still carried by people who know her name.

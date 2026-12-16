@@ -9,9 +9,13 @@ export function HomeHero() {
       photo={media.motherClose}
       eyebrow="The heart of The Hills"
       tagline={site.tagline}
-      title="Where a mother finds her village."
+      title={
+        <>
+          Where a mother
+          <span className="mt-1 block">finds her village.</span>
+        </>
+      }
       focus="object-[center_35%]"
-      tone="sage"
     >
       <p className="text-[1.05rem] leading-relaxed">{site.positioning}.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">

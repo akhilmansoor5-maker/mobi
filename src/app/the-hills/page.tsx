@@ -14,7 +14,7 @@ export default function HomePage() {
     <>
       <HomeHero />
 
-      <section className="px-6 pb-12 pt-14 md:px-12 md:pb-14 md:pt-16 lg:px-16">
+      <section className="px-6 pb-10 pt-10 md:px-12 md:pb-12 md:pt-12 lg:px-16">
         <Reveal className="mx-auto max-w-3xl text-center">
           <Eyebrow center>The heart of The Hills</Eyebrow>
           <h2 className="mt-5 text-[clamp(2.4rem,5.4vw,4.4rem)] leading-[1.1]">
@@ -28,7 +28,7 @@ export default function HomePage() {
           </p>
         </Reveal>
 
-        <Reveal className="mx-auto mt-12 grid max-w-[1300px] gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <Reveal className="mx-auto mt-10 grid max-w-[1300px] gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] sm:aspect-[16/10] lg:col-span-7 lg:aspect-[5/4]">
             <PlaceImage photo={media.motherHold} className="drift" sizes="(min-width: 1024px) 55vw, 100vw" />
           </div>

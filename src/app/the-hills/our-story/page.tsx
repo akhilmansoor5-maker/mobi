@@ -42,8 +42,6 @@ export default function OurStoryPage() {
         photo={media.twoWomen}
         eyebrow="Our story"
         title="When a baby is born, a mother is born too."
-        height="compact"
-        tone="sage"
       >
         <p className="mx-auto max-w-lg text-[1.05rem] leading-relaxed">
           And just as it takes a village to raise a child, it takes a village to raise a mother.

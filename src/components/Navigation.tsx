@@ -39,7 +39,7 @@ export function Navigation({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const hills = variant === "hills";
+  void variant;
 
   useEffect(() => {
     setOpen(false);
@@ -61,21 +61,18 @@ export function Navigation({
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // Hills uses Forest Sage so the header joins the green hero. Parent and Hub stay linen.
-  const bar = hills ? "bg-sage text-linen" : "border-b border-sage/15 bg-linen text-plum";
-  const linkIdle = hills
-    ? "border-transparent text-linen/90 hover:text-linen"
-    : "border-transparent text-plum/90 hover:text-plum";
-  const linkActive = hills ? "border-gold text-linen" : "border-gold text-sage";
+  // Shared linen header across all experiences so heroes are not edged by a sage bar.
+  const linkIdle = "border-transparent text-plum/90 hover:text-plum";
+  const linkActive = "border-gold text-sage";
   const linkClass =
     "whitespace-nowrap border-b pb-0.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 lg:text-[0.68rem] xl:text-[0.72rem]";
 
   return (
-    <header className={`sticky top-0 z-50 ${bar}`}>
+    <header className="sticky top-0 z-50 border-b border-sage/15 bg-linen text-plum">
       <div className="relative z-50 mx-auto flex h-14 max-w-[1500px] items-center gap-3 px-4 md:h-[3.75rem] md:gap-4 md:px-6 lg:px-8">
         {/* Logo always returns to the parent Moby homepage. */}
         <Link href="/" className="relative z-10 flex shrink-0 items-center" aria-label="Moby, home">
-          <Logo variant={hills ? "gold" : "rose"} size="xs" priority alt="Moby" />
+          <Logo variant="rose" size="xs" priority alt="Moby" />
         </Link>
 
         <nav className="ml-auto hidden items-center gap-3 lg:flex xl:gap-5" aria-label="Primary">
@@ -98,18 +95,14 @@ export function Navigation({
           {cta ? (
             <Link
               href={cta.href}
-              className={`hidden min-h-9 items-center whitespace-nowrap rounded-full px-4 text-[0.68rem] font-semibold uppercase tracking-[0.12em] transition duration-300 hover:brightness-95 lg:inline-flex xl:px-5 ${
-                hills ? "bg-linen text-sage" : "bg-sage text-linen"
-              }`}
+              className="hidden min-h-9 items-center whitespace-nowrap rounded-full bg-sage px-4 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-linen transition duration-300 hover:brightness-95 lg:inline-flex xl:px-5"
             >
               {cta.label}
             </Link>
           ) : null}
           <button
             type="button"
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-full ring-1 lg:hidden ${
-              hills ? "text-linen ring-linen/60" : "text-sage ring-sage/30"
-            }`}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-sage ring-1 ring-sage/30 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}

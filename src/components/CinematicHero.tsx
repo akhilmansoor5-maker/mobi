@@ -20,32 +20,26 @@ export function CinematicHero({
   focus?: string;
   align?: "center" | "left";
   height?: "default" | "tall" | "compact";
+  /** @deprecated Sage washes are no longer used on heroes. Kept for call-site compatibility. */
   tone?: "plum" | "sage";
   children?: React.ReactNode;
 }) {
   const centered = align === "center";
-  const shell =
-    height === "tall"
-      ? "min-h-[78svh] md:min-h-[84svh]"
-      : height === "compact"
-        ? "min-h-[58svh] md:min-h-[64svh]"
-        : "min-h-[68svh] md:min-h-[74svh]";
-  const wash =
-    tone === "sage"
-      ? "bg-gradient-to-t from-sage/90 via-sage/55 to-sage/30"
-      : "bg-gradient-to-t from-plum/85 via-plum/45 to-plum/25";
+  void height;
+  void tone;
 
   return (
     <section
-      className={`relative flex overflow-hidden ${shell} ${
+      className={`relative flex h-[90svh] min-h-[90svh] overflow-hidden ${
         centered ? "items-center" : "items-end"
       }`}
     >
       <PlaceImage photo={photo} priority sizes="100vw" className={focus} />
-      <div className={`pointer-events-none absolute inset-0 ${wash}`} />
+      {/* Neutral dark wash only — no green / sage tint on hero images. */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/30 to-black/15" />
       <div
         className={`relative z-10 w-full px-6 md:px-12 lg:px-16 ${
-          centered ? "py-20 text-center md:py-24" : "pb-14 pt-28"
+          centered ? "py-16 text-center md:py-20" : "pb-14 pt-28"
         }`}
       >
         <div className={centered ? "mx-auto max-w-3xl" : ""}>

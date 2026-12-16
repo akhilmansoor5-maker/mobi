@@ -51,7 +51,12 @@ export default function ParentPage() {
         photo={media.motherHold}
         eyebrow="Moby"
         tagline={site.tagline}
-        title="Where a mother finds her village."
+        title={
+          <>
+            Where a mother
+            <span className="mt-1 block">finds her village.</span>
+          </>
+        }
         focus="object-[center_30%]"
       >
         <p className="text-[1.05rem] leading-relaxed text-linen/90">
