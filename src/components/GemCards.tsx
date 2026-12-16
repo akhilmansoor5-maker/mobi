@@ -1,20 +1,21 @@
 import Link from "next/link";
 import { Eyebrow } from "@/components/Eyebrow";
+import { PlaceImage } from "@/components/PlaceImage";
 import { Reveal } from "@/components/Reveal";
+import { media, type Photo } from "@/lib/media";
 import { stays } from "@/lib/site";
 
 /**
- * The Gem Collection. Each stay carries its own ground drawn from the brand
- * palette, so the four read as four rather than one list. Durations and prices
- * stay hidden until Moby confirms them.
+ * The Gem Collection. Each stay uses an approved photograph with a brand overlay.
+ * Durations and prices stay hidden until Moby confirms them.
  */
 
-const grounds = [
-  "bg-plum/[0.06] border-plum/20",
-  "bg-rose/15 border-rose/40",
-  "bg-sage/18 border-sage/40",
-  "bg-gold/30 border-gold/60",
-] as const;
+const grounds: { photo: Photo; overlay: string }[] = [
+  { photo: media.motherClose, overlay: "from-plum/80 via-plum/55 to-plum/35" },
+  { photo: media.bedTogether, overlay: "from-rose/85 via-rose/60 to-plum/45" },
+  { photo: media.motherCarry, overlay: "from-sage/85 via-sage/60 to-plum/40" },
+  { photo: media.rest, overlay: "from-plum/75 via-plum/50 to-gold/35" },
+];
 
 export function GemCards({
   eyebrow = "The Gem Collection",
@@ -28,33 +29,45 @@ export function GemCards({
   href?: string;
 }) {
   return (
-    <section className="px-6 py-20 md:px-12 md:py-24 lg:px-16">
+    <section className="px-6 py-14 md:px-12 md:py-16 lg:px-16">
       <Reveal className="mx-auto max-w-3xl text-center">
         <Eyebrow center>{eyebrow}</Eyebrow>
-        <h2 className="mt-6 text-[clamp(1.9rem,3.2vw,3rem)] lg:whitespace-nowrap">{title}</h2>
-        {intro ? <p className="mx-auto mt-5 max-w-xl text-[1.05rem] leading-relaxed">{intro}</p> : null}
+        <h2 className="mt-5 text-[clamp(1.9rem,3.2vw,3rem)] lg:whitespace-nowrap">{title}</h2>
+        {intro ? <p className="mx-auto mt-4 max-w-xl text-[1.05rem] leading-relaxed">{intro}</p> : null}
       </Reveal>
 
-      <ul className="mx-auto mt-14 grid max-w-[1300px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {stays.map((stay, index) => (
-          <li key={stay.name} className="h-full">
-            <Reveal delay={index * 0.08} className="h-full">
-              <Link
-                href={href}
-                className={`lift group flex h-full flex-col justify-between gap-7 rounded-[1.5rem] border px-6 py-7 hover:border-gold sm:min-h-[14rem] sm:gap-10 sm:py-8 ${grounds[index]}`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="block h-3.5 w-3.5 rotate-45 border border-gold transition-transform duration-500 group-hover:rotate-[135deg]"
-                />
-                <span className="block">
-                  <h3 className="font-serif text-[clamp(1.6rem,2.2vw,2.1rem)] leading-none">{stay.name}</h3>
-                  <p className="mt-3 text-[0.98rem] leading-relaxed text-plum/80">{stay.line}</p>
-                </span>
-              </Link>
-            </Reveal>
-          </li>
-        ))}
+      <ul className="mx-auto mt-10 grid max-w-[1300px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {stays.map((stay, index) => {
+          const ground = grounds[index];
+          return (
+            <li key={stay.name} className="h-full">
+              <Reveal delay={index * 0.08} className="h-full">
+                <Link
+                  href={href}
+                  className="lift group relative flex h-full min-h-[18rem] flex-col justify-end overflow-hidden rounded-[1.5rem] text-linen sm:min-h-[22rem]"
+                >
+                  <PlaceImage
+                    photo={ground.photo}
+                    className="drift transition duration-700 group-hover:scale-[1.04] motion-reduce:transform-none"
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  />
+                  <div
+                    className={`absolute inset-0 bg-gradient-to-t ${ground.overlay}`}
+                    aria-hidden="true"
+                  />
+                  <span className="relative z-10 flex flex-col gap-3 px-6 pb-7 pt-16">
+                    <span
+                      aria-hidden="true"
+                      className="block h-3.5 w-3.5 rotate-45 border border-gold transition-transform duration-500 group-hover:rotate-[135deg]"
+                    />
+                    <h3 className="font-serif text-[clamp(1.6rem,2.2vw,2.1rem)] leading-none">{stay.name}</h3>
+                    <p className="text-[0.98rem] leading-relaxed text-linen/90">{stay.line}</p>
+                  </span>
+                </Link>
+              </Reveal>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

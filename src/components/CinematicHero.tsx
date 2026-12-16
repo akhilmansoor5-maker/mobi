@@ -9,29 +9,43 @@ export function CinematicHero({
   tagline,
   focus = "object-center",
   align = "center",
+  height = "default",
+  tone = "plum",
   children,
 }: {
   photo: Photo | null;
   eyebrow: string;
-  title: string;
+  title: React.ReactNode;
   tagline?: string;
   focus?: string;
   align?: "center" | "left";
+  height?: "default" | "tall" | "compact";
+  tone?: "plum" | "sage";
   children?: React.ReactNode;
 }) {
   const centered = align === "center";
+  const shell =
+    height === "tall"
+      ? "min-h-[78svh] md:min-h-[84svh]"
+      : height === "compact"
+        ? "min-h-[58svh] md:min-h-[64svh]"
+        : "min-h-[68svh] md:min-h-[74svh]";
+  const wash =
+    tone === "sage"
+      ? "bg-gradient-to-t from-sage/90 via-sage/55 to-sage/30"
+      : "bg-gradient-to-t from-plum/85 via-plum/45 to-plum/25";
 
   return (
     <section
-      className={`relative flex min-h-[68svh] overflow-hidden md:min-h-[74svh] ${
+      className={`relative flex overflow-hidden ${shell} ${
         centered ? "items-center" : "items-end"
       }`}
     >
       <PlaceImage photo={photo} priority sizes="100vw" className={focus} />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-plum/85 via-plum/45 to-plum/25" />
+      <div className={`pointer-events-none absolute inset-0 ${wash}`} />
       <div
         className={`relative z-10 w-full px-6 md:px-12 lg:px-16 ${
-          centered ? "py-24 text-center" : "pb-14 pt-28"
+          centered ? "py-20 text-center md:py-24" : "pb-14 pt-28"
         }`}
       >
         <div className={centered ? "mx-auto max-w-3xl" : ""}>

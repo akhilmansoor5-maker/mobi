@@ -6,7 +6,7 @@ import { CinematicHero } from "@/components/CinematicHero";
 import { Eyebrow } from "@/components/Eyebrow";
 import { PlaceImage } from "@/components/PlaceImage";
 import { Reveal } from "@/components/Reveal";
-import { media } from "@/lib/media";
+import { media, type Photo } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 import { hubCare, site } from "@/lib/site";
 
@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   }),
   title: { absolute: `${site.hubName} | ${site.hubPlace}` },
 };
+
+const carePhotos: Photo[] = [media.motherWindow, media.bedTogether, media.finger, media.motherHold];
 
 export default function HubHomePage() {
   return (
@@ -41,31 +43,35 @@ export default function HubHomePage() {
         </div>
       </CinematicHero>
 
-      <section className="px-6 pb-16 pt-20 md:px-12 md:pt-24 lg:px-16">
+      <section className="px-6 pb-14 pt-14 md:px-12 md:pb-16 md:pt-16 lg:px-16">
         <Reveal className="mx-auto max-w-2xl text-center">
           <Eyebrow center>Manjeri, Malappuram</Eyebrow>
-          <h2 className="mt-6 text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.12]">
+          <h2 className="mt-5 text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.12]">
             Where the first Moby
             <span className="block text-rose">opened its doors.</span>
           </h2>
+          <div className="mx-auto mt-8 h-px w-12 bg-gold" aria-hidden="true" />
         </Reveal>
 
-        <div className="mx-auto mt-14 grid max-w-[1100px] gap-10 md:grid-cols-3">
-          {[
-            site.hubOpenedYear
-              ? `In ${site.hubOpenedYear}, in Manjeri, Moby Perinatal Hub opened its doors.`
-              : "In Manjeri, Moby Perinatal Hub opened its doors.",
-            "A place where a new mother could finally rest, heal and be looked after the way she deserves.",
-            "There was no grand launch. One mother told her sister, and trust travelled from one conversation to the next.",
-          ].map((text, index) => (
-            <Reveal key={text} delay={index * 0.08}>
-              <p className="border-t border-gold/60 pt-6 text-[1.05rem] leading-relaxed">{text}</p>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal className="mx-auto mt-10 max-w-[36rem] text-center">
+          <div className="space-y-7 font-serif text-[clamp(1.15rem,2vw,1.35rem)] leading-[1.7] text-plum/90">
+            <p>
+              {site.hubOpenedYear
+                ? `In ${site.hubOpenedYear}, in Manjeri, Moby Perinatal Hub opened its doors.`
+                : "In Manjeri, Moby Perinatal Hub opened its doors."}
+            </p>
+            <p className="text-rose">
+              A place where a new mother could finally rest, heal and be looked after the way she deserves.
+            </p>
+            <p>
+              There was no grand launch. One mother told her sister, and trust travelled from one conversation to the
+              next.
+            </p>
+          </div>
+        </Reveal>
       </section>
 
-      <section className="px-6 pb-20 md:px-12 lg:px-16">
+      <section className="px-6 pb-14 md:px-12 lg:px-16">
         <Reveal className="mx-auto grid max-w-[1300px] items-stretch gap-5 lg:grid-cols-12">
           <div className="group relative min-h-[18rem] overflow-hidden rounded-[2rem] lg:col-span-7">
             <PlaceImage photo={media.motherWindow} className="drift" sizes="(min-width: 1024px) 58vw, 100vw" />
@@ -93,29 +99,35 @@ export default function HubHomePage() {
         </Reveal>
       </section>
 
-      <section className="px-6 pb-20 md:px-12 lg:px-16">
+      <section className="px-6 pb-14 md:px-12 lg:px-16">
         <Reveal className="mx-auto max-w-2xl text-center">
           <Eyebrow center>What the Hub holds</Eyebrow>
-          <h2 className="mt-6 text-[clamp(1.9rem,3.2vw,2.9rem)]">Four areas of care.</h2>
+          <h2 className="mt-5 text-[clamp(1.9rem,3.2vw,2.9rem)]">Four areas of care.</h2>
           <p className="mt-6 text-[1.05rem] leading-relaxed">
             What each one includes is set out with you, for the mother it is for.
           </p>
         </Reveal>
 
-        <ul className="mx-auto mt-14 grid max-w-[1300px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mx-auto mt-10 grid max-w-[1300px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {hubCare.map((item, index) => (
             <li key={item.name} className="h-full">
               <Reveal delay={index * 0.08} className="h-full">
                 <Link
                   href="/perinatal-hub/services"
-                  className="lift group flex h-full min-h-[13rem] flex-col justify-between gap-8 rounded-[1.5rem] border border-sage/20 px-6 py-8 hover:border-gold"
+                  className="lift group relative flex h-full min-h-[16rem] flex-col justify-end overflow-hidden rounded-[1.5rem] text-linen"
                 >
-                  <span className="font-serif text-[1.4rem] leading-none text-gold">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="block">
-                    <h3 className="font-serif text-[1.5rem] leading-tight">{item.name}</h3>
-                    <p className="mt-3 text-[0.98rem] leading-relaxed text-plum/80">{item.line}</p>
+                  <PlaceImage
+                    photo={carePhotos[index]}
+                    className="drift transition duration-700 group-hover:scale-[1.04] motion-reduce:transform-none"
+                    sizes="(min-width: 1024px) 25vw, 50vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-sage/80 via-sage/40 to-transparent" aria-hidden="true" />
+                  <span className="relative z-10 px-5 pb-6 pt-16">
+                    <span className="font-serif text-[1.3rem] leading-none text-gold">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mt-3 font-serif text-[1.4rem] leading-tight">{item.name}</h3>
+                    <p className="mt-2 text-[0.95rem] leading-relaxed text-linen/90">{item.line}</p>
                   </span>
                 </Link>
               </Reveal>
@@ -124,8 +136,8 @@ export default function HubHomePage() {
         </ul>
       </section>
 
-      <section className="px-6 pb-20 md:px-12 lg:px-16">
-        <Reveal className="mx-auto max-w-[1300px] rounded-[2rem] bg-sage px-7 py-14 text-center text-linen md:px-16 md:py-20">
+      <section className="px-6 pb-16 md:px-12 lg:px-16">
+        <Reveal className="mx-auto max-w-[1300px] rounded-[2rem] bg-sage px-7 py-12 text-center text-linen md:px-16 md:py-16">
           <div className="mx-auto max-w-2xl">
             <Eyebrow on="sage" center>
               The next chapter

@@ -141,7 +141,7 @@ export const hubCare = [
 ] as const;
 
 /** Facility areas named in the Hub scope. Names only until photographs and detail arrive. */
-export const hubFacilities = ["Rooms", "Dining", "Care and treatment areas", "Common facilities"] as const;
+export const hubFacilities = ["Rooms", "Dining", "Care & Treatment", "Common Facilities"] as const;
 
 /**
  * Approved logo exports that are not in the project yet.
@@ -158,20 +158,25 @@ export const parentNav = [
   { href: "/perinatal-hub", label: "Perinatal Hub" },
 ] as const;
 
+/** Hills primary nav. Moby sits immediately before Home and returns to the parent site. */
 export const hillsNav = [
+  { href: "/", label: "Moby" },
   { href: "/the-hills", label: "Home" },
   { href: "/the-hills/our-story", label: "Our Story" },
-  { href: "/the-hills/the-retreat", label: "The Retreat" },
+  { href: "/the-hills/the-retreat", label: "Retreat Experience" },
   { href: "/the-hills/experiences", label: "Experiences" },
+  { href: "/the-hills/our-team", label: "Our Team" },
   { href: "/the-hills/gallery", label: "Gallery" },
   { href: "/the-hills/contact", label: "Contact" },
 ] as const;
 
+/** Hub primary nav. Moby sits immediately before Home and returns to the parent site. */
 export const hubNav = [
+  { href: "/", label: "Moby" },
   { href: "/perinatal-hub", label: "Home" },
   { href: "/perinatal-hub/services", label: "Care" },
   { href: "/perinatal-hub/facilities", label: "Facilities" },
-  { href: "/perinatal-hub/team", label: "Care team" },
+  { href: "/perinatal-hub/team", label: "Care Team" },
   { href: "/perinatal-hub/gallery", label: "Gallery" },
   { href: "/perinatal-hub/contact", label: "Contact" },
 ] as const;
@@ -197,8 +202,6 @@ export const legacyRoutes = [
   { from: "/our-story", to: "/the-hills/our-story" },
   { from: "/the-retreat", to: "/the-hills/the-retreat" },
   { from: "/experiences", to: "/the-hills/experiences" },
-  { from: "/gallery", to: "/the-hills/gallery" },
-  { from: "/contact", to: "/the-hills/contact" },
 ] as const;
 
 /** @deprecated Use hillsNav. Kept so older imports still resolve to The Hills. */

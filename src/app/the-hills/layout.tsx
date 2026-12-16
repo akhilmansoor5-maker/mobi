@@ -17,11 +17,8 @@ export default function HillsLayout({ children }: { children: React.ReactNode })
       <Navigation />
       {children}
       <Footer
-        items={hillsNav}
-        elsewhere={[
-          { href: "/", label: "Moby" },
-          { href: "/perinatal-hub", label: "Moby Perinatal Hub" },
-        ]}
+        items={hillsNav.filter((item) => item.href !== "/")}
+        elsewhere={[{ href: "/", label: "Back to Moby" }]}
       />
     </>
   );

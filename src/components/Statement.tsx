@@ -9,8 +9,8 @@ export function Statement() {
   const words = lines.map((line) => line.split(" "));
 
   return (
-    <section className="px-6 pb-24 pt-20 md:px-12 md:pb-28 md:pt-24 lg:px-16">
-      <div className="mx-auto flex min-h-[46svh] max-w-[1300px] items-center justify-center rounded-[2rem] bg-sage px-6 py-20 text-center text-linen md:px-16 md:py-24">
+    <section className="px-6 pb-16 pt-12 md:px-12 md:pb-20 md:pt-14 lg:px-16">
+      <div className="mx-auto flex min-h-[36svh] max-w-[1300px] items-center justify-center rounded-[2rem] bg-sage px-6 py-14 text-center text-linen md:px-16 md:py-16">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-[clamp(2.1rem,4.4vw,3.8rem)] leading-[1.15]">
             {words.map((line, lineIndex) => (

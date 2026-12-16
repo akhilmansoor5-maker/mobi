@@ -14,7 +14,6 @@ export const metadata = pageMeta({
   siteName: site.hubName,
 });
 
-/** Role groups named in the Hub scope. Names and qualifications stay with Moby. */
 const groups = [
   {
     name: "Doctors and specialists",
@@ -31,22 +30,28 @@ const groups = [
 export default function HubTeamPage() {
   return (
     <>
-      <CinematicHero photo={media.twoWomen} eyebrow="Care team" title="Women who came together to care for women.">
+      <CinematicHero
+        photo={media.twoWomen}
+        eyebrow="Care team"
+        title="Women who came together to care for women."
+        height="tall"
+        tone="sage"
+      >
         <p className="mx-auto max-w-lg text-[1.05rem] leading-relaxed">
           The care at Moby was begun by friends, and it is still carried by people who know her name.
         </p>
       </CinematicHero>
 
       <section className="px-6 pb-16 pt-20 md:px-12 md:pt-24 lg:px-16">
-        <Reveal className="mx-auto grid max-w-[1300px] gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="group relative aspect-[4/5] overflow-hidden rounded-[2rem] sm:aspect-[16/10] lg:col-span-6 lg:aspect-[4/5]">
+        <Reveal className="mx-auto grid max-w-[1300px] gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <div className="group relative aspect-[16/10] overflow-hidden rounded-[2rem] lg:col-span-5 lg:aspect-[4/5] lg:max-h-[28rem]">
             <PlaceImage
               photo={media.motherHold}
               className="drift object-[center_30%]"
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 40vw, 100vw"
             />
           </div>
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <Eyebrow>The founders</Eyebrow>
             <h2 className="mt-5 text-[clamp(1.8rem,3vw,2.6rem)]">Friends in Malabar, who began it together.</h2>
             <div className="mt-6 space-y-4 text-[1.05rem] leading-relaxed">
@@ -61,7 +66,7 @@ export default function HubTeamPage() {
         </Reveal>
       </section>
 
-      <section className="px-6 pb-20 md:px-12 lg:px-16">
+      <section className="px-6 pb-14 md:px-12 lg:px-16">
         <ul className="mx-auto grid max-w-[1300px] gap-5 md:grid-cols-2">
           {groups.map((group, index) => (
             <li key={group.name} className="h-full">
@@ -84,7 +89,39 @@ export default function HubTeamPage() {
         </ul>
       </section>
 
-      <section className="px-6 pb-24 md:px-12 lg:px-16">
+      <section className="px-6 pb-14 md:px-12 lg:px-16">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <Eyebrow center>Portraits and credentials</Eyebrow>
+          <h2 className="mt-5 text-[clamp(1.7rem,2.8vw,2.4rem)]">Profiles, when approved.</h2>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-plum/80">
+            Replace each placeholder with an approved portrait, name, role, and credentials.
+          </p>
+        </Reveal>
+        <ul className="mx-auto mt-10 grid max-w-[1100px] gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {["Doctor / specialist", "Nursing & care", "Care support", "Administration"].map((role, index) => (
+            <li key={role}>
+              <Reveal delay={index * 0.05}>
+                <article className="overflow-hidden rounded-[1.5rem] border border-sage/20 bg-sage/[0.06]">
+                  <div className="flex aspect-[4/5] items-center justify-center border-b border-dashed border-sage/25 bg-linen/60">
+                    <p className="px-4 text-center text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-plum/40">
+                      Portrait pending
+                    </p>
+                  </div>
+                  <div className="px-5 py-5">
+                    <p className="font-serif text-[1.25rem] leading-none text-plum/50">Name</p>
+                    <p className="mt-2 text-sm text-plum/60">{role}</p>
+                    <p className="mt-3 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-gold">
+                      Credentials pending
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="px-6 pb-20 md:px-12 lg:px-16">
         <Reveal className="mx-auto max-w-[1300px] rounded-[2rem] bg-plum px-7 py-14 text-center text-linen md:px-16 md:py-16">
           <div className="mx-auto max-w-xl">
             <h2 className="text-[clamp(1.7rem,2.8vw,2.4rem)]">Ask us who would be with you.</h2>

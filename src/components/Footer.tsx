@@ -26,16 +26,16 @@ export function Footer({
   elsewhere?: readonly Item[];
 }) {
   const year = new Date().getFullYear();
-  // The cropped logo already links home, so the home item is dropped here.
+  // The logo already links home, so the home item is dropped here.
   const links = items.filter((item) => item.href !== homeHref);
 
   return (
     <footer className="border-t border-gold/50 bg-linen text-plum">
       <div className="mx-auto flex max-w-[1300px] flex-col gap-10 px-6 py-12 md:flex-row md:items-start md:justify-between md:px-10">
         <div>
-          <Link href={homeHref} aria-label={title} className="inline-flex">
+          <Link href="/" aria-label="Moby, home" className="inline-flex">
             {showLogo ? (
-              <Logo variant="rose" size="sm" crop alt="" />
+              <Logo variant="rose" size="sm" alt="Moby" />
             ) : (
               <span className="font-serif text-2xl leading-none">{title}</span>
             )}

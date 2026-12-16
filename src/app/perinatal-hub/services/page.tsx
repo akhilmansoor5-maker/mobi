@@ -3,8 +3,9 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/Button";
 import { CinematicHero } from "@/components/CinematicHero";
 import { Eyebrow } from "@/components/Eyebrow";
+import { PlaceImage } from "@/components/PlaceImage";
 import { Reveal } from "@/components/Reveal";
-import { media } from "@/lib/media";
+import { media, type Photo } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 import { hubCare, site } from "@/lib/site";
 
@@ -15,12 +16,7 @@ export const metadata = pageMeta({
   siteName: site.hubName,
 });
 
-const grounds = [
-  "bg-rose/15 border-rose/40",
-  "bg-gold/25 border-gold/55",
-  "bg-sage/15 border-sage/40",
-  "bg-plum text-linen border-plum",
-] as const;
+const carePhotos: Photo[] = [media.motherWindow, media.bedTogether, media.finger, media.motherHold];
 
 export default function HubCarePage() {
   return (
@@ -31,7 +27,7 @@ export default function HubCarePage() {
         </p>
       </CinematicHero>
 
-      <section className="px-6 pb-16 pt-20 md:px-12 md:pt-24 lg:px-16">
+      <section className="px-6 pb-12 pt-16 md:px-12 md:pt-20 lg:px-16">
         <Reveal className="mx-auto max-w-2xl text-center">
           <Eyebrow center>In Manjeri</Eyebrow>
           <h2 className="mt-6 text-[clamp(1.9rem,3.4vw,2.9rem)]">Begun by women, for women.</h2>
@@ -47,21 +43,19 @@ export default function HubCarePage() {
           {hubCare.map((item, index) => (
             <li key={item.name} className="h-full">
               <Reveal delay={index * 0.06} className="h-full">
-                <article
-                  className={`lift group flex h-full min-h-[15rem] flex-col justify-between gap-10 rounded-[2rem] border px-7 py-10 md:px-9 md:py-12 ${grounds[index]}`}
-                >
-                  <p className="font-serif text-[1.4rem] leading-none text-gold">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <div>
-                    <h3 className="font-serif text-[clamp(1.6rem,2.4vw,2.1rem)] leading-tight">{item.name}</h3>
-                    <p
-                      className={`mt-4 max-w-sm text-[1.02rem] leading-relaxed ${
-                        index === 3 ? "text-linen/85" : "text-plum/80"
-                      }`}
-                    >
-                      {item.line}
+                <article className="lift group relative flex h-full min-h-[17rem] flex-col justify-end overflow-hidden rounded-[2rem] text-linen md:min-h-[19rem]">
+                  <PlaceImage
+                    photo={carePhotos[index]}
+                    className="drift transition duration-700 group-hover:scale-[1.04] motion-reduce:transform-none"
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-sage/85 via-sage/45 to-plum/20" aria-hidden="true" />
+                  <div className="relative z-10 px-7 py-9 md:px-9">
+                    <p className="font-serif text-[1.4rem] leading-none text-gold">
+                      {String(index + 1).padStart(2, "0")}
                     </p>
+                    <h3 className="mt-4 font-serif text-[clamp(1.6rem,2.4vw,2.1rem)] leading-tight">{item.name}</h3>
+                    <p className="mt-3 max-w-sm text-[1.02rem] leading-relaxed text-linen/90">{item.line}</p>
                   </div>
                 </article>
               </Reveal>

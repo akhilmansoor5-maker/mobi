@@ -11,6 +11,7 @@ export function HomeHero() {
       tagline={site.tagline}
       title="Where a mother finds her village."
       focus="object-[center_35%]"
+      tone="sage"
     >
       <p className="text-[1.05rem] leading-relaxed">{site.positioning}.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">

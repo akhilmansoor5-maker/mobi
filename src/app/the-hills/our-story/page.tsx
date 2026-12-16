@@ -16,7 +16,6 @@ export const metadata = pageMeta({
   path: "/the-hills/our-story",
 });
 
-/** The generational beats, in the order the story is told. */
 const generations = [
   {
     label: "Before",
@@ -43,13 +42,15 @@ export default function OurStoryPage() {
         photo={media.twoWomen}
         eyebrow="Our story"
         title="When a baby is born, a mother is born too."
+        height="compact"
+        tone="sage"
       >
         <p className="mx-auto max-w-lg text-[1.05rem] leading-relaxed">
           And just as it takes a village to raise a child, it takes a village to raise a mother.
         </p>
       </CinematicHero>
 
-      <section className="px-6 pb-20 pt-20 md:px-12 md:pb-24 md:pt-28 lg:px-16">
+      <section className="px-6 pb-14 pt-14 md:px-12 md:pb-16 md:pt-16 lg:px-16">
         <Reveal className="mx-auto max-w-2xl text-center">
           <Eyebrow center>Four generations</Eyebrow>
           <h2 className="mt-6 text-[clamp(1.9rem,3.4vw,2.9rem)]">How the village faded.</h2>
@@ -96,9 +97,12 @@ export default function OurStoryPage() {
               className="drift object-[center_20%]"
               sizes="(min-width: 1024px) 90vw, 100vw"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-plum/80 via-plum/25 to-transparent" aria-hidden="true" />
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-plum/80 via-plum/25 to-transparent"
+              aria-hidden="true"
+            />
             <div className="absolute inset-x-0 bottom-0 p-7 text-linen md:p-12">
-              <Eyebrow on="sage">The friends</Eyebrow>
+              <Eyebrow on="sage">Their story</Eyebrow>
               <h2 className="mt-4 max-w-2xl text-[clamp(1.9rem,3.4vw,3rem)]">
                 Women who came together to care for women.
               </h2>
@@ -106,23 +110,25 @@ export default function OurStoryPage() {
           </div>
         </Reveal>
 
-        <Reveal className="mx-auto mt-12 grid max-w-[1100px] gap-8 text-[1.05rem] leading-relaxed md:grid-cols-3">
-          <p>
-            The founders were friends in Malabar who simply loved being together. There was chai, there was laughter,
-            and there was always something to talk about.
-          </p>
-          <p>
-            They weren’t trying to build anything. Then an idea arrived in an ordinary conversation: a business built
-            around the care new mothers once received at home.
-          </p>
-          <p>
-            They knew this because they had seen it in their sisters, their neighbours, and sometimes in their own
-            lives. In Malabar, they dared to begin, and they did it together.
-          </p>
+        <Reveal className="mx-auto mt-12 max-w-[38rem] text-center">
+          <div className="space-y-8 font-serif text-[clamp(1.15rem,2vw,1.35rem)] leading-[1.7] text-plum/90">
+            <p>
+              The founders were friends in Malabar who simply loved being together. There was chai, there was laughter,
+              and there was always something to talk about.
+            </p>
+            <p className="text-rose">
+              They weren&apos;t trying to build anything. Then an idea arrived in an ordinary conversation: a business
+              built around the care new mothers once received at home.
+            </p>
+            <p>
+              They knew this because they had seen it in their sisters, their neighbours, and sometimes in their own
+              lives. In Malabar, they dared to begin, and they did it together.
+            </p>
+          </div>
         </Reveal>
       </section>
 
-      <section className="px-6 pb-20 md:px-12 lg:px-16">
+      <section className="px-6 pb-14 md:px-12 lg:px-16">
         <div className="mx-auto grid max-w-[1300px] gap-5 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <Link

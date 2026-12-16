@@ -23,11 +23,8 @@ export default function HubLayout({ children }: { children: React.ReactNode }) {
       />
       {children}
       <Footer
-        items={hubNav}
-        elsewhere={[
-          { href: "/", label: "Moby" },
-          { href: "/the-hills", label: "The Hills by Moby" },
-        ]}
+        items={hubNav.filter((item) => item.href !== "/")}
+        elsewhere={[{ href: "/", label: "Back to Moby" }]}
         showLogo
         title={site.hubName}
         detail={site.hubPlace}

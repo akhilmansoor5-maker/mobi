@@ -1,8 +1,26 @@
 # Website QA report
 
-Redesign review: 11 Dec 2026. Local preview: `http://localhost:3000`. Canonical host in the build: `https://mobyhub.in`.
+Implementation update: 16–17 Dec 2026. Canonical host in the build: `https://mobyhub.in`.
 
-Checked in the browser at 1440px, 1024px, 768px, and 390px after the visual redesign. `npx tsc --noEmit` passes. `npx next build` completes as a static export of 23 routes.
+`npx tsc --noEmit` passes. `npx next build` completes as a static export of **24 routes** (includes `/the-hills/our-team`).
+
+## 17 Dec navigation and parent-home pass
+
+- Header height: 72px phone / **90px** from tablet. Nav links use larger, semibold type for contrast.
+- Logo: full approved stacked PNG (no bottom crop). `crop` is no longer applied in header or footer.
+- Parent home flow: Hero (tagline + one Enquire CTA) → experience chooser (Hills + Hub side by side) → About Moby → placeholder testimonials → rose Enquire CTA → footer. “Four Things We Keep” removed from parent.
+- Hills nav: **Moby → Home → Our Story → Retreat Experience → Experiences → Our Team → Gallery → Contact**. Perinatal Hub removed from Hills header.
+- Hub nav: **Moby → Home → Care → Facilities → Care Team → Gallery → Contact**. The Hills removed from Hub header.
+- New page: `/the-hills/our-team` (pending profiles; no invented names).
+- Retreat: gem cards with photo overlays; CSS dimensional floor climb; suite cards with image overlays. No durations/prices.
+- Experiences: unified number size/contrast across MoChef, Atmosphere, Fresh Fabrics, Welcome Team.
+- Our Story: stronger “Who gathers around the mother?” band; Four Generations grid; friends photograph; Moby Parenting + The Hills — The Next Chapter editorial panels.
+
+---
+
+Earlier redesign review: 11 Dec 2026. Local preview: `http://localhost:3000`.
+
+Checked in the browser at 1440px, 1024px, 768px, and 390px after the visual redesign.
 
 ## What changed
 
