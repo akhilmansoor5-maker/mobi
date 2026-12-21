@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/Button";
 import { CinematicHero } from "@/components/CinematicHero";
 import { Eyebrow } from "@/components/Eyebrow";
+import { PendingTag } from "@/components/Pending";
 import { PlaceImage } from "@/components/PlaceImage";
 import { Reveal } from "@/components/Reveal";
 import { media, type Photo } from "@/lib/media";
@@ -17,6 +18,12 @@ export const metadata = pageMeta({
 });
 
 const carePhotos: Photo[] = [media.motherWindow, media.bedTogether, media.finger, media.motherHold];
+
+const residentialParts = [
+  { name: "Mother care", line: "Rest, recovery, and reassurance." },
+  { name: "Baby care", line: "Held in the same attention." },
+  { name: "Daily support & meals", line: "Nothing left for her to carry." },
+];
 
 export default function HubCarePage() {
   return (
@@ -62,6 +69,41 @@ export default function HubCarePage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section id="residential-care" className="scroll-mt-24 px-5 pb-16 sm:px-6 md:px-12 md:pb-20 lg:px-16">
+        <Reveal className="mx-auto grid max-w-[1300px] overflow-hidden rounded-[1.75rem] bg-rose/[0.1] sm:rounded-[2rem] lg:grid-cols-12">
+          <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:col-span-5 lg:aspect-auto lg:min-h-[32rem]">
+            <PlaceImage photo={media.motherCarry} className="drift object-[center_35%]" sizes="(min-width: 1024px) 42vw, 100vw" />
+            <div className="absolute inset-0 bg-gradient-to-t from-plum/60 via-transparent to-transparent" aria-hidden="true" />
+            <p className="absolute bottom-5 left-6 font-serif text-[2.6rem] leading-none text-linen md:text-[3rem]">04</p>
+          </div>
+          <div className="flex flex-col justify-center px-6 py-10 sm:px-8 md:px-12 md:py-14 lg:col-span-7">
+            <Eyebrow>Residential care</Eyebrow>
+            <h2 className="mt-5 text-[clamp(1.85rem,5vw,2.9rem)] leading-tight">A stay in Manjeri, where she is not on her own.</h2>
+            <p className="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-plum/85">
+              A new mother can rest, heal and be looked after the way she deserves — with her baby beside her, and the
+              care team close.
+            </p>
+            <ul className="mt-7 grid gap-3 sm:grid-cols-3">
+              {residentialParts.map((part) => (
+                <li key={part.name} className="rounded-[1.25rem] border border-rose/25 bg-linen px-4 py-5">
+                  <p className="font-serif text-[1.25rem] leading-tight">{part.name}</p>
+                  <p className="mt-1.5 text-[0.9rem] leading-relaxed text-plum/75">{part.line}</p>
+                  <div className="mt-3">
+                    <PendingTag>Details pending</PendingTag>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button href="/perinatal-hub/contact">Ask about a stay</Button>
+              <Button href="/perinatal-hub/facilities" variant="line">
+                Facilities
+              </Button>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       <section className="px-6 pb-24 md:px-12 lg:px-16">

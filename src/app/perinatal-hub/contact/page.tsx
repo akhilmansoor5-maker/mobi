@@ -1,7 +1,10 @@
+import { ContactChannels } from "@/components/ContactChannels";
 import { ContactForm } from "@/components/ContactForm";
 import { CinematicHero } from "@/components/CinematicHero";
 import { Eyebrow } from "@/components/Eyebrow";
+import { MapPanel } from "@/components/MapPanel";
 import { Reveal } from "@/components/Reveal";
+import { manjeri } from "@/lib/content";
 import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 import { site, whatsappLink } from "@/lib/site";
@@ -54,6 +57,39 @@ export default function HubContactPage() {
               <h2 className="text-2xl">Write to us</h2>
               <div className="mt-6">
                 <ContactForm brand={site.hubName} />
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="px-5 pb-16 sm:px-6 md:px-12 md:pb-20 lg:px-16">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <Eyebrow center>Contact &amp; map</Eyebrow>
+          <h2 className="mt-5 text-[clamp(1.8rem,5vw,2.7rem)]">Finding the Hub.</h2>
+        </Reveal>
+        <div className="mx-auto mt-9 grid max-w-[1200px] gap-5 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <MapPanel
+              name={manjeri.name}
+              place={manjeri.place}
+              address={manjeri.address}
+              mapUrl={manjeri.mapUrl}
+              mapEmbed={manjeri.mapEmbed}
+              hours={manjeri.hours}
+              tone="rose"
+            />
+          </Reveal>
+          <Reveal delay={0.06} className="lg:col-span-5">
+            <div className="h-full rounded-[1.75rem] border border-sage/20 bg-sage/[0.05] px-6 py-7">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-sage">Call &amp; WhatsApp</p>
+              <div className="mt-5">
+                <ContactChannels
+                  phone={manjeri.phone || site.phone}
+                  whatsapp={manjeri.whatsapp || site.whatsapp}
+                  message={`Hello, ${site.hubName}. I would like to know more.`}
+                  compact
+                />
               </div>
             </div>
           </Reveal>

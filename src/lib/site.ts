@@ -156,6 +156,7 @@ export const pendingLogos = {
 export const parentNav = [
   { href: "/the-hills", label: "The Hills" },
   { href: "/perinatal-hub", label: "Perinatal Hub" },
+  { href: "/locations", label: "Locations" },
 ] as const;
 
 /** Hills primary nav. Moby sits immediately before Home and returns to the parent site. */
@@ -180,23 +181,6 @@ export const hubNav = [
   { href: "/perinatal-hub/gallery", label: "Gallery" },
   { href: "/perinatal-hub/contact", label: "Contact" },
 ] as const;
-
-/**
- * The scope’s second branch. No name, place, copy, or photographs have been supplied.
- * `published` stays false so these paths are not built, linked, or added to the public sitemap.
- */
-export const secondBranch = {
-  published: false,
-  name: "Second branch",
-  routes: [
-    "/second-branch",
-    "/second-branch/services",
-    "/second-branch/residential-care",
-    "/second-branch/facilities",
-    "/second-branch/gallery",
-    "/second-branch/contact",
-  ],
-} as const;
 
 export const legacyRoutes = [
   { from: "/our-story", to: "/the-hills/our-story" },

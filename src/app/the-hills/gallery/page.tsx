@@ -3,7 +3,8 @@ import { ClosingInvite } from "@/components/ClosingInvite";
 import { Eyebrow } from "@/components/Eyebrow";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { Reveal } from "@/components/Reveal";
-import { films, media } from "@/lib/media";
+import { VideoGallery } from "@/components/VideoGallery";
+import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -33,23 +34,12 @@ export default function GalleryPage() {
         <div className="mx-auto mt-4 max-w-[1300px]">
           <GalleryGrid />
 
-          {films.length > 0 ? (
-            <div className="mt-20">
-              <Reveal className="mx-auto max-w-2xl text-center">
-                <Eyebrow center>Film</Eyebrow>
-              </Reveal>
-              <ul className="mt-8 grid gap-5">
-                {films.map((film) => (
-                  <li key={film.src}>
-                    <video src={film.src} controls className="w-full rounded-[1.25rem]" preload="metadata">
-                      <track kind="captions" />
-                    </video>
-                    <p className="mt-3 text-sm">{film.title}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+          <div className="mt-16 md:mt-20">
+            <Reveal className="mx-auto mb-8 max-w-2xl text-center">
+              <Eyebrow center>Film</Eyebrow>
+            </Reveal>
+            <VideoGallery />
+          </div>
         </div>
       </section>
 

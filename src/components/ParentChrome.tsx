@@ -7,6 +7,7 @@ const footerItems = [
   { href: "/services", label: "Our Services" },
   { href: "/residential-care", label: "Residential Care" },
   { href: "/facilities", label: "Facilities" },
+  { href: "/locations", label: "Our Locations" },
   { href: "/team", label: "Our Team" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact Us" },

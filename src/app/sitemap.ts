@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { branches } from "@/lib/content";
 import { hillsNav, hubNav, site } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -9,17 +10,22 @@ const parentPaths = [
   "/services",
   "/residential-care",
   "/facilities",
+  "/locations",
   "/team",
   "/gallery",
   "/contact",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const branchPaths = branches
+    .filter((branch) => branch.published)
+    .flatMap((branch) => branch.nav.map((item) => item.href.split("#")[0]));
   const paths = [
     ...parentPaths,
     ...hillsNav.map((item) => item.href),
     ...hubNav.map((item) => item.href),
-  ];
+    ...branchPaths,
+  ].map((path) => (path === "/" ? "" : path));
   const unique = [...new Set(paths)];
   const now = new Date();
 
