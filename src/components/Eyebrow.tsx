@@ -10,10 +10,9 @@ export function Eyebrow({
   const color = on === "linen" ? "text-sage" : "text-linen";
 
   return (
-    <div className={`flex items-center gap-4 ${center ? "justify-center" : ""}`}>
-      <span className="h-px w-10 shrink-0 bg-gold" aria-hidden="true" />
-      <p className={`text-[0.68rem] font-medium uppercase tracking-[0.28em] ${color}`}>{children}</p>
-      {center ? <span className="h-px w-10 shrink-0 bg-gold" aria-hidden="true" /> : null}
-    </div>
+    <p className={`label flex items-center gap-3 ${center ? "justify-center" : ""} ${color}`}>
+      <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
+      {children}
+    </p>
   );
 }

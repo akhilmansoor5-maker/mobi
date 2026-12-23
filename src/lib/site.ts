@@ -174,6 +174,7 @@ export const hillsNav = [
 export const hubNav = [
   { href: "/", label: "Moby" },
   { href: "/perinatal-hub", label: "Home" },
+  { href: "/perinatal-hub/our-story", label: "Our Story" },
   { href: "/perinatal-hub/services", label: "Care" },
   { href: "/perinatal-hub/facilities", label: "Facilities" },
   { href: "/perinatal-hub/team", label: "Care Team" },
@@ -213,3 +214,24 @@ export function whatsappLink(text?: string) {
   if (!text) return base;
   return `${base}?text=${encodeURIComponent(text)}`;
 }
+
+/**
+ * Real words from mothers, published only with their permission.
+ * While this is empty, the testimonial section shows no quotes.
+ */
+export const testimonials: { quote: string; name: string; detail?: string }[] = [];
+
+/**
+ * Approved team profiles. While a house has none, its team page shows roles only.
+ * `photo` is a path inside /public, for example "/images/team/name.jpg".
+ */
+export const team: {
+  house: "hills" | "hub";
+  name: string;
+  role: string;
+  credentials: string;
+  photo: string;
+}[] = [];
+
+/** Street addresses. Leave empty until confirmed. */
+export const addresses = { hills: "", hub: "" };

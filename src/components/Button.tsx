@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 const variants = {
-  sage: "bg-sage text-linen hover:bg-sage hover:brightness-110",
-  linen: "bg-linen text-sage hover:brightness-95",
-  line: "border border-sage/70 text-sage hover:bg-sage hover:text-linen",
-  lineLight: "border border-linen/70 text-linen hover:bg-linen hover:text-plum",
+  sage: "bg-sage text-linen hover:bg-plum",
+  linen: "bg-linen text-plum hover:bg-gold",
+  line: "border border-plum/30 text-plum hover:border-plum hover:bg-plum hover:text-linen",
+  lineLight: "border border-linen/55 text-linen hover:bg-linen hover:text-plum",
 } as const;
 
 export function Button({
@@ -20,15 +20,24 @@ export function Button({
   className?: string;
 }) {
   const external = href.startsWith("http");
-
-  return (
-    <Link
-      href={href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
-      className={`inline-flex min-h-11 items-center justify-center rounded-full px-7 py-3 text-[0.72rem] font-medium uppercase tracking-[0.18em] transition-all duration-300 hover:-translate-y-0.5 motion-reduce:transform-none ${variants[variant]} ${className}`}
-    >
+  const classes = `group inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-7 py-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] transition-colors duration-300 ${variants[variant]} ${className}`;
+  const body = (
+    <>
       {children}
+      <ArrowRight
+        className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none"
+        aria-hidden="true"
+      />
+    </>
+  );
+
+  return external || /^(tel|mailto):/.test(href) ? (
+    <a href={href} target={external ? "_blank" : undefined} rel="noopener noreferrer" className={classes}>
+      {body}
+    </a>
+  ) : (
+    <Link href={href} className={classes}>
+      {body}
     </Link>
   );
 }

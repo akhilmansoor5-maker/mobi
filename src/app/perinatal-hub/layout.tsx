@@ -18,14 +18,11 @@ export default function HubLayout({ children }: { children: React.ReactNode }) {
         variant="hub"
         homeHref="/perinatal-hub"
         items={hubNav}
-        wordmark={site.hubName}
         cta={{ href: "/perinatal-hub/contact", label: "Write to the Hub" }}
       />
       {children}
       <Footer
-        items={hubNav.filter((item) => item.href !== "/")}
-        elsewhere={[{ href: "/", label: "Back to Moby" }]}
-        showLogo
+        items={hubNav}
         title={site.hubName}
         detail={site.hubPlace}
         homeHref="/perinatal-hub"

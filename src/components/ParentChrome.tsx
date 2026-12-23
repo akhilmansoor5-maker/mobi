@@ -1,3 +1,4 @@
+import { ClosingInvite } from "@/components/ClosingInvite";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
 import { parentNav } from "@/lib/site";
@@ -12,28 +13,28 @@ const footerItems = [
   { href: "/contact", label: "Contact Us" },
 ] as const;
 
-const footerElsewhere = [
-  { href: "/the-hills", label: "The Hills by Moby" },
-  { href: "/perinatal-hub", label: "Moby Perinatal Hub" },
-] as const;
-
-export function ParentChrome({ children }: { children: React.ReactNode }) {
+export function ParentChrome({ children, invite = true }: { children: React.ReactNode; invite?: boolean }) {
   return (
     <>
       <Navigation
         variant="parent"
         homeHref="/"
         items={parentNav}
-        wordmark="Moby"
         cta={{ href: "/contact", label: "Enquire" }}
       />
       {children}
+      {invite ? (
+        <ClosingInvite
+          title="Care begins with a conversation."
+          text="Tell us where you are, and we will take it from there."
+          href="/contact"
+          label="Enquire"
+        />
+      ) : null}
       <Footer
         items={footerItems}
-        elsewhere={footerElsewhere}
-        showLogo
         title="Moby"
-        detail="The Hills by Moby, and Moby Perinatal Hub in Manjeri."
+        detail="The Hills by Moby and Moby Perinatal Hub"
         homeHref="/"
         closing="A village, rebuilt around her."
       />

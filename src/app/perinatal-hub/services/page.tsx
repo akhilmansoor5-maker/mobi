@@ -1,95 +1,101 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/Button";
 import { CinematicHero } from "@/components/CinematicHero";
-import { Eyebrow } from "@/components/Eyebrow";
-import { PlaceImage } from "@/components/PlaceImage";
-import { Reveal } from "@/components/Reveal";
-import { media, type Photo } from "@/lib/media";
+import { ClosingInvite } from "@/components/ClosingInvite";
+import { Button } from "@/components/Button";
+import { Head, Ledger, Split, SubNav } from "@/components/Sections";
+import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 import { hubCare, site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Care",
-  description: `Care at ${site.hubName} in Manjeri begins with the mother.`,
+  description: `Pregnancy, postnatal and residential care at ${site.hubName} in Manjeri.`,
   path: "/perinatal-hub/services",
   siteName: site.hubName,
 });
 
-const carePhotos: Photo[] = [media.motherWindow, media.bedTogether, media.finger, media.motherHold];
+const sections = [
+  { id: "services", label: "Services" },
+  { id: "pregnancy", label: "Pregnancy" },
+  { id: "postnatal", label: "Postnatal" },
+  { id: "wellness", label: "Wellness" },
+  { id: "residential", label: "Residential care" },
+  { id: "stay", label: "The stay" },
+  { id: "mother", label: "Mother care" },
+  { id: "baby", label: "Baby care" },
+  { id: "meals", label: "Support & meals" },
+  { id: "enquiry", label: "Enquiry" },
+];
 
 export default function HubCarePage() {
   return (
     <>
       <CinematicHero photo={media.finger} eyebrow="Care" title="Care that begins with her.">
-        <p className="mx-auto max-w-lg text-[1.05rem] leading-relaxed">
-          Expert pregnancy and postnatal care, personalised for a mother and her little one.
-        </p>
+        <p>Pregnancy and postnatal care, personalised for a mother and her little one.</p>
       </CinematicHero>
 
-      <section className="px-6 pb-12 pt-16 md:px-12 md:pt-20 lg:px-16">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow center>In Manjeri</Eyebrow>
-          <h2 className="mt-6 text-[clamp(1.9rem,3.4vw,2.9rem)]">Begun by women, for women.</h2>
-          <p className="mt-6 text-[1.05rem] leading-relaxed">
-            Moby Perinatal Hub was opened so a new mother could rest and be looked after. A mother is not left to find
-            her way alone.
-          </p>
-        </Reveal>
+      <SubNav items={sections} />
+
+      <section id="services" className="section">
+        <div className="wrap">
+          <Head
+            eyebrow="Services overview"
+            title="Begun by women, for women."
+            lede="What each area includes is set out with you, for the mother it is for."
+          />
+          <Ledger items={hubCare.map((item) => ({ name: item.name, text: item.line }))} />
+        </div>
       </section>
 
-      <section className="px-6 pb-20 md:px-12 lg:px-16">
-        <ul className="mx-auto grid max-w-[1300px] gap-5 md:grid-cols-2">
-          {hubCare.map((item, index) => (
-            <li key={item.name} className="h-full">
-              <Reveal delay={index * 0.06} className="h-full">
-                <article className="lift group relative flex h-full min-h-[17rem] flex-col justify-end overflow-hidden rounded-[2rem] text-linen md:min-h-[19rem]">
-                  <PlaceImage
-                    photo={carePhotos[index]}
-                    className="drift transition duration-700 group-hover:scale-[1.04] motion-reduce:transform-none"
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-sage/85 via-sage/45 to-plum/20" aria-hidden="true" />
-                  <div className="relative z-10 px-7 py-9 md:px-9">
-                    <p className="font-serif text-[1.4rem] leading-none text-gold">
-                      {String(index + 1).padStart(2, "0")}
-                    </p>
-                    <h3 className="mt-4 font-serif text-[clamp(1.6rem,2.4vw,2.1rem)] leading-tight">{item.name}</h3>
-                    <p className="mt-3 max-w-sm text-[1.02rem] leading-relaxed text-linen/90">{item.line}</p>
-                  </div>
-                </article>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+      <Split id="pregnancy" eyebrow="Pregnancy and maternity care" title="The months before." photo={media.motherWindow} arch>
+        <p>Someone paying attention while you prepare, with space to ask what you have been wondering about.</p>
+      </Split>
+      <Split id="postnatal" eyebrow="Postnatal care" title="The weeks after, taken at her pace." photo={media.bedTogether} reverse>
+        <p>Rest and recovery, with care that follows how you are from week to week.</p>
+      </Split>
+      <Split id="wellness" eyebrow="Mother and baby wellness" title="Both of them, together." photo={media.finger} arch>
+        <p>Care that keeps mother and baby in view at once, with room for both to settle.</p>
+      </Split>
+
+      <section className="section-tight text-center">
+        <div className="wrap">
+          <Button href="#enquiry">Service enquiry</Button>
+        </div>
       </section>
 
-      <section className="px-6 pb-24 md:px-12 lg:px-16">
-        <Reveal className="mx-auto max-w-[1300px] rounded-[2rem] border border-gold/60 px-7 py-14 text-center md:px-16 md:py-16">
-          <div className="mx-auto max-w-xl">
-            <h2 className="text-[clamp(1.7rem,2.8vw,2.4rem)]">Tell us where you are in it.</h2>
-            <p className="mt-5 text-[1.05rem] leading-relaxed">
-              What care looks like is agreed with you — the weeks you need, and who is with you.
-            </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <Button href="/perinatal-hub/contact">Write to the Hub</Button>
-              <Button href="/perinatal-hub/facilities" variant="line">
-                Facilities
-              </Button>
-            </div>
-            <Link
-              href="/the-hills"
-              className="group mt-9 inline-flex items-center gap-2 text-sm text-plum/70 transition-colors hover:text-sage"
-            >
-              Looking for the hilltop retreat? The Hills by Moby
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
-        </Reveal>
+      <section id="residential" className="section bg-sage text-linen">
+        <div className="wrap">
+          <Head
+            light
+            eyebrow="Residential care overview"
+            title="A stay where she is not on her own."
+            lede="For the weeks when home is not enough, stay with us in Manjeri and let the days be held for you."
+          />
+        </div>
       </section>
+
+      <div className="pt-12 md:pt-20">
+        <Split id="stay" eyebrow="Stay experience" title="Slower days, arranged for rest." photo={media.rest}>
+          <p>The length of the stay and what it includes are agreed with you before you arrive.</p>
+        </Split>
+        <Split id="mother" eyebrow="Mother care" title="Time to be held." photo={media.motherCarry} reverse arch>
+          <p>Her days are arranged around rest and recovery, with someone paying attention to how she is.</p>
+        </Split>
+        <Split id="baby" eyebrow="Baby care" title="Close, while she learns her baby." photo={media.tinyHand}>
+          <p>Company and an extra pair of hands, so feeding, settling and sleeping are not figured out alone.</p>
+        </Split>
+        <Split id="meals" eyebrow="Daily support and meals" title="Looked after, all day." photo={media.motherHold} reverse arch>
+          <p>Meals and daily help are part of the conversation. Tell us what you eat and what your days need.</p>
+        </Split>
+      </div>
+
+      <ClosingInvite
+        id="enquiry"
+        eyebrow="Enquiry"
+        title="Tell us where you are in it."
+        text="What care looks like is agreed with you: the weeks you need, and who is with you."
+        href="/perinatal-hub/contact"
+        label="Write to the Hub"
+      />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
-import { hillsNav, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
@@ -16,10 +16,7 @@ export default function HillsLayout({ children }: { children: React.ReactNode })
     <>
       <Navigation />
       {children}
-      <Footer
-        items={hillsNav.filter((item) => item.href !== "/")}
-        elsewhere={[{ href: "/", label: "Back to Moby" }]}
-      />
+      <Footer />
     </>
   );
 }

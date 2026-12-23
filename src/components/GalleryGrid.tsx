@@ -8,9 +8,6 @@ import { gallery as defaultGallery, type GalleryCategory, type GalleryItem } fro
 const allFilters = ["All", "Retreat", "Motherhood", "Spaces", "Moments"] as const;
 type Filter = (typeof allFilters)[number];
 
-/** Palette grounds for the slots still waiting on approved photography. */
-const waitingGrounds = ["bg-rose/12 border-rose/35", "bg-sage/12 border-sage/35", "bg-gold/25 border-gold/55"];
-
 export function GalleryGrid({ items: source = defaultGallery }: { items?: readonly GalleryItem[] }) {
   const [filter, setFilter] = useState<Filter>("All");
   const [active, setActive] = useState<number | null>(null);
@@ -20,8 +17,6 @@ export function GalleryGrid({ items: source = defaultGallery }: { items?: readon
   const items =
     filter === "All" ? [...source] : source.filter((item) => item.category === (filter as GalleryCategory));
   const current = active === null ? null : items[active];
-  // Holds the row to a full three on desktop while the shoot is outstanding.
-  const waiting = Math.max(0, (3 - (items.length % 3)) % 3);
 
   useEffect(() => {
     if (active === null) return;
@@ -96,18 +91,6 @@ export function GalleryGrid({ items: source = defaultGallery }: { items?: readon
           </figure>
         ))}
 
-        {Array.from({ length: waiting }).map((_, index) => (
-          <div key={`waiting-${index}`} className="group">
-            <div
-              className={`flex aspect-[4/5] items-end rounded-[1.25rem] border p-6 ${
-                waitingGrounds[index % waitingGrounds.length]
-              }`}
-            >
-              <span className="h-3.5 w-3.5 rotate-45 border border-gold" aria-hidden="true" />
-            </div>
-            <p className="mt-4 text-[0.64rem] uppercase tracking-[0.22em] text-plum/50">Photography to come</p>
-          </div>
-        ))}
       </div>
 
       {current ? (
