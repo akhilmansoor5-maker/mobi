@@ -116,6 +116,7 @@ export function LogoLockup({
   priority = false,
   title = "Moby",
   subtitle,
+  light = false,
   className = "",
 }: {
   variant?: keyof typeof files;
@@ -123,6 +124,8 @@ export function LogoLockup({
   priority?: boolean;
   title?: string;
   subtitle?: string;
+  /** Linen wordmark, for dark grounds. */
+  light?: boolean;
   className?: string;
 }) {
   return (
@@ -130,12 +133,12 @@ export function LogoLockup({
       <Mark variant={variant} size={size} crop priority={priority} className="" alt="" />
       <span className="flex min-w-0 flex-col justify-center leading-none">
         {subtitle ? (
-          <span className="text-[0.55rem] font-semibold uppercase tracking-[0.18em] text-sage sm:text-[0.58rem]">
+          <span className="text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-sage sm:text-[0.82rem]">
             {subtitle}
           </span>
         ) : null}
         <span
-          className={`font-serif font-semibold uppercase tracking-[0.06em] text-plum ${
+          className={`font-serif font-semibold uppercase tracking-[0.06em] ${light ? "text-linen" : "text-plum"} ${
             subtitle ? "mt-1 text-[1.05rem] sm:text-[1.2rem]" : "text-[1.2rem] leading-none sm:text-[1.55rem]"
           }`}
         >

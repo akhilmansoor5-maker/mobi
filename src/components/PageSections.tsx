@@ -20,7 +20,7 @@ export function StorySections({ house }: { house: "hills" | "hub" }) {
             <div className="lg:sticky lg:top-32">
               <Eyebrow>Brand story</Eyebrow>
               <h2 className="display mt-5">Women who came together to care for women.</h2>
-              <div className="arch group relative mt-10 aspect-[3/4] max-w-sm overflow-hidden">
+              <div className="group relative mt-10 aspect-[4/3] max-w-md overflow-hidden rounded-[2rem]">
                 <Image
                   src={media.twoWomen.src}
                   alt={media.twoWomen.alt}
@@ -192,7 +192,7 @@ export function ContactSections({ house }: { house: "hills" | "hub" | "parent" }
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div id="enquiry" className="rounded-t-[10rem] rounded-b-lg border border-gold/60 bg-white/30 px-6 pb-10 pt-16 md:px-12">
+            <div id="enquiry" className="rounded-[2rem] border border-gold/60 bg-white/30 px-6 py-10 md:px-12">
               <h2 className="text-center text-[2.4rem]">Write to us</h2>
               <p className="mx-auto mt-3 max-w-sm text-center text-plum/75">
                 Share a little about yourself. We will take the conversation from there.

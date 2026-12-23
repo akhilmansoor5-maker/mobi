@@ -55,7 +55,7 @@ export default function RetreatPage() {
       <Stays id="stays" href="#enquiry" />
 
       <div className="pt-12 md:pt-20">
-        <Split id="mother" eyebrow="Mother care" title="Time to be held." photo={media.rest} arch>
+        <Split id="mother" eyebrow="Mother care" title="Time to be held." photo={media.rest} banner>
           <p>Her days are arranged around rest and recovery, with someone paying attention to how she is.</p>
           <p>Rituals at Atmosphere include The First Bath and The Mother’s Rest.</p>
         </Split>
@@ -63,7 +63,7 @@ export default function RetreatPage() {
           <p>Company and an extra pair of hands, so feeding, settling and sleeping are not figured out alone.</p>
           <p>What your baby’s care includes is set out with you before the stay.</p>
         </Split>
-        <Split id="meals" eyebrow="Daily support and meals" title="Where Chef Meets Mother." photo={media.motherWindow} arch>
+        <Split id="meals" eyebrow="Daily support and meals" title="Where Chef Meets Mother." photo={media.motherWindow} banner>
           <p>MoChef is the kitchen of The Hills, with Amma’s Recipe and dining on the roof.</p>
           <p>Fresh Fabrics holds the laundry to a baby-safe standard, and The Welcome Team looks after the rest.</p>
         </Split>

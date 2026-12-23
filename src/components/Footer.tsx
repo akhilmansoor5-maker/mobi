@@ -36,8 +36,8 @@ export function Footer({
       <div className="wrap pt-16 md:pt-24">
         <div className="flex flex-col gap-10 border-b border-linen/20 pb-14 md:flex-row md:items-end md:justify-between">
           <p className="display max-w-3xl">{closing}</p>
-          <Link href="/" aria-label="Moby, home" className="arch shrink-0 self-start bg-linen px-5 pb-4 pt-7 md:self-auto">
-            <LogoLockup variant="rose" size="sm" title="Moby" />
+          <Link href="/" aria-label="Moby, home" className="inline-flex shrink-0 self-start md:self-auto">
+            <LogoLockup variant="gold" size="md" title="Moby" light />
           </Link>
         </div>
 
@@ -135,12 +135,6 @@ export function Footer({
           </a>
         </div>
       </div>
-      <p
-        aria-hidden="true"
-        className="select-none text-center font-serif text-[24vw] font-semibold uppercase leading-[0.72] tracking-[0.04em] text-linen/[0.07]"
-      >
-        Moby
-      </p>
     </footer>
   );
 }

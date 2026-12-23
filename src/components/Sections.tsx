@@ -31,14 +31,24 @@ export function Head({
   );
 }
 
-/** Photograph and copy, side by side. */
+const panels = {
+  sage: "bg-sage/10",
+  rose: "bg-rose/15",
+  solid: "bg-sage text-linen",
+};
+
+/**
+ * Photograph with its copy. By default a picture beside a tinted panel;
+ * `banner` lays the copy over a wide picture instead (paragraphs only, no links).
+ */
 export function Split({
   id,
   eyebrow,
   title,
   photo,
   reverse = false,
-  arch = false,
+  banner = false,
+  tone,
   children,
 }: {
   id?: string;
@@ -46,29 +56,47 @@ export function Split({
   title: React.ReactNode;
   photo: Photo;
   reverse?: boolean;
-  arch?: boolean;
+  banner?: boolean;
+  tone?: keyof typeof panels;
   children: React.ReactNode;
 }) {
+  const panel = tone ?? (reverse ? "rose" : "sage");
+  const heading = "mt-4 text-[clamp(1.9rem,3.2vw,2.8rem)] leading-[1.1] [text-wrap:balance]";
+
+  if (banner) {
+    return (
+      <section id={id} className="py-3 md:py-4">
+        <Reveal className="wrap">
+          <div className="group relative flex min-h-[24rem] items-end overflow-hidden rounded-[2rem] text-linen md:min-h-[28rem]">
+            <PlaceImage photo={photo} className="drift" sizes="(min-width: 1280px) 1150px, 100vw" />
+            <div className="absolute inset-0 bg-gradient-to-t from-plum/95 via-plum/55 to-plum/10" />
+            <div className="relative max-w-2xl p-7 md:p-12">
+              <Eyebrow on="photo">{eyebrow}</Eyebrow>
+              <h2 className={heading}>{title}</h2>
+              <div className="mt-4 space-y-3 leading-relaxed text-linen/90">{children}</div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+    );
+  }
+
   return (
-    <section id={id} className="section-tight">
-      <div className="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-        <Reveal className={`lg:col-span-6 ${reverse ? "lg:order-2" : ""}`}>
-          <div
-            className={`group relative overflow-hidden ${
-              arch ? "arch mx-auto aspect-[3/4] max-w-[30rem]" : "aspect-[4/5] rounded-lg sm:aspect-[5/4]"
-            }`}
-          >
-            <PlaceImage photo={photo} className="drift" sizes="(min-width: 1024px) 50vw, 100vw" />
-          </div>
-        </Reveal>
-        <Reveal delay={0.08} className="lg:col-span-6">
-          <div className="max-w-xl">
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h2 className="mt-5 text-[clamp(2rem,3.8vw,3.2rem)] leading-[1.08] [text-wrap:balance]">{title}</h2>
-            <div className="lede mt-6 space-y-4 text-plum/85">{children}</div>
-          </div>
-        </Reveal>
-      </div>
+    <section id={id} className="py-3 md:py-4">
+      <Reveal className="wrap grid items-stretch gap-4 lg:grid-cols-12 lg:gap-5">
+        <div
+          className={`group relative aspect-[4/3] overflow-hidden rounded-[2rem] lg:col-span-7 lg:aspect-auto lg:min-h-[27rem] ${
+            reverse ? "lg:order-2" : ""
+          }`}
+        >
+          <PlaceImage photo={photo} className="drift" sizes="(min-width: 1024px) 58vw, 100vw" />
+        </div>
+        <div className={`flex flex-col justify-center rounded-[2rem] px-7 py-10 md:px-10 lg:col-span-5 ${panels[panel]}`}>
+          <Eyebrow on={panel === "solid" ? "sage" : "linen"}>{eyebrow}</Eyebrow>
+          <h2 className={heading}>{title}</h2>
+          <div className="mt-5 space-y-4 leading-relaxed">{children}</div>
+        </div>
+      </Reveal>
     </section>
   );
 }
@@ -109,28 +137,32 @@ export function Ledger({ items }: { items: readonly { name: string; text: string
   );
 }
 
-/** Arched photograph cards. */
-export function ArchCards({
+/** Photograph cards with the copy laid over them. */
+export function PhotoCards({
   items,
 }: {
   items: readonly { name: string; text: string; photo: Photo; href: string }[];
 }) {
   return (
-    <ul className="rail rail-4 mt-14">
+    <ul className="rail rail-4 mt-12">
       {items.map((item, index) => (
-        <li key={item.name} className={index % 2 ? "lg:mt-12" : ""}>
-          <Reveal delay={index * 0.07}>
-            <Link href={item.href} className="group block text-center">
-              <div className="arch relative aspect-[3/4] overflow-hidden">
-                <PlaceImage
-                  photo={item.photo}
-                  className="drift"
-                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 80vw"
-                />
-              </div>
-              <h3 className="mt-6 text-[1.7rem]">{item.name}</h3>
-              <p className="mx-auto mt-2 max-w-[16rem] text-[0.98rem] text-current opacity-80">{item.text}</p>
-              <span className="mx-auto mt-5 block h-px w-8 bg-gold transition-all duration-500 group-hover:w-20" />
+        <li key={item.name}>
+          <Reveal delay={index * 0.07} className="h-full">
+            <Link
+              href={item.href}
+              className="lift group relative flex h-full min-h-[21rem] flex-col justify-end overflow-hidden rounded-[1.5rem] text-linen"
+            >
+              <PlaceImage
+                photo={item.photo}
+                className="drift"
+                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 80vw"
+              />
+              <span className="absolute inset-0 bg-gradient-to-t from-sage via-sage/45 to-transparent" />
+              <span className="relative px-6 pb-7 pt-20">
+                <span className="block font-serif text-xl text-gold">{String(index + 1).padStart(2, "0")}</span>
+                <span className="mt-2 block font-serif text-[1.65rem] leading-tight">{item.name}</span>
+                <span className="mt-2 block text-[0.95rem] leading-relaxed text-linen/90">{item.text}</span>
+              </span>
             </Link>
           </Reveal>
         </li>
@@ -289,10 +321,16 @@ export function TeamSections({
         <div className="wrap">
           <Head eyebrow="Team profiles" title="The people in the house." />
           <ul className="rail rail-4 mt-12">
-            {people.length
-              ? people.map((person) => (
-                  <li key={person.name} className="text-center">
-                    <div className="arch relative aspect-[3/4] overflow-hidden">
+            {(people.length ? people : roles.map((role) => ({ name: role, role: "", credentials: "", photo: "" }))).map(
+              (person, index) => (
+                <li
+                  key={person.name}
+                  className={`overflow-hidden rounded-[1.5rem] border border-sage/20 ${
+                    index % 2 ? "bg-rose/10" : "bg-sage/10"
+                  }`}
+                >
+                  <div className="relative flex aspect-[5/4] items-center justify-center bg-linen/60">
+                    {person.photo ? (
                       <Image
                         src={person.photo}
                         alt={person.name}
@@ -300,29 +338,23 @@ export function TeamSections({
                         sizes="(min-width: 1024px) 25vw, 80vw"
                         className="object-cover"
                       />
-                    </div>
-                    <h3 className="mt-5 text-[1.5rem]">{person.name}</h3>
-                    <p className="label mt-2 text-sage">{person.role}</p>
-                    <p className="mt-2 text-sm text-plum/75">{person.credentials}</p>
-                  </li>
-                ))
-              : roles.map((role, index) => (
-                  <li key={role} className="text-center">
-                    <div
-                      className={`arch flex aspect-[3/4] items-center justify-center border border-gold/60 ${
-                        index % 2 ? "bg-rose/10" : "bg-sage/10"
-                      }`}
-                    >
+                    ) : (
                       <span aria-hidden="true" className="block h-6 w-6 rotate-45 border border-gold" />
-                    </div>
-                    <h3 className="mt-5 text-[1.5rem]">{role}</h3>
-                  </li>
-                ))}
+                    )}
+                  </div>
+                  <div className="px-5 py-5">
+                    <h3 className="text-[1.35rem]">{person.name}</h3>
+                    {person.role ? <p className="label mt-2 text-sage">{person.role}</p> : null}
+                    {person.credentials ? <p className="mt-2 text-sm text-plum/75">{person.credentials}</p> : null}
+                  </div>
+                </li>
+              ),
+            )}
           </ul>
         </div>
       </section>
 
-      <Split eyebrow="Qualifications and experience" title="Ask who would be with you." photo={photo} arch reverse>
+      <Split eyebrow="Qualifications and experience" title="Ask who would be with you." photo={photo} reverse>
         <p>
           Before you decide, ask us about the people who would look after you: their training, their experience, and
           how their days are arranged around yours.

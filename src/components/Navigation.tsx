@@ -92,7 +92,9 @@ export function Navigation({
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`group relative whitespace-nowrap px-2.5 py-2 text-[0.68rem] font-medium uppercase tracking-[0.14em] transition-colors ${
+                  className={`group relative whitespace-nowrap py-2 font-medium uppercase transition-colors ${
+                    variant === "parent" ? "px-4 text-[0.92rem] tracking-[0.16em]" : "px-2 text-[0.74rem] tracking-[0.1em]"
+                  } ${
                     active ? "text-sage" : "text-plum/85 hover:text-plum"
                   }`}
                 >

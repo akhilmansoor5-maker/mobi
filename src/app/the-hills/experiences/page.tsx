@@ -53,14 +53,14 @@ export default function ExperiencesPage() {
         </div>
       </section>
 
-      <Split id="pregnancy" eyebrow="Pregnancy and maternity care" title="The months before." photo={media.motherWindow} arch>
+      <Split id="pregnancy" eyebrow="Pregnancy and maternity care" title="The months before." photo={media.motherWindow} banner>
         <p>A time to be listened to, and to plan the weeks after the birth before they arrive.</p>
         <p>Tell us where you are, and we will set out what is possible for you.</p>
       </Split>
       <Split id="postnatal" eyebrow="Postnatal care" title="The weeks after, taken at her pace." photo={media.bedTogether} reverse>
         <p>Rest, warm food and quiet company while her body recovers and a new rhythm forms.</p>
       </Split>
-      <Split id="wellness" eyebrow="Mother and baby wellness" title="Both of them, together." photo={media.finger} arch>
+      <Split id="wellness" eyebrow="Mother and baby wellness" title="Both of them, together." photo={media.finger} banner>
         <p>Care that keeps mother and baby in view at once, with room for both to settle.</p>
       </Split>
 

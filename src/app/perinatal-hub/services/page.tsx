@@ -46,13 +46,13 @@ export default function HubCarePage() {
         </div>
       </section>
 
-      <Split id="pregnancy" eyebrow="Pregnancy and maternity care" title="The months before." photo={media.motherWindow} arch>
+      <Split id="pregnancy" eyebrow="Pregnancy and maternity care" title="The months before." photo={media.motherWindow} banner>
         <p>Someone paying attention while you prepare, with space to ask what you have been wondering about.</p>
       </Split>
       <Split id="postnatal" eyebrow="Postnatal care" title="The weeks after, taken at her pace." photo={media.bedTogether} reverse>
         <p>Rest and recovery, with care that follows how you are from week to week.</p>
       </Split>
-      <Split id="wellness" eyebrow="Mother and baby wellness" title="Both of them, together." photo={media.finger} arch>
+      <Split id="wellness" eyebrow="Mother and baby wellness" title="Both of them, together." photo={media.finger} banner>
         <p>Care that keeps mother and baby in view at once, with room for both to settle.</p>
       </Split>
 
@@ -77,13 +77,13 @@ export default function HubCarePage() {
         <Split id="stay" eyebrow="Stay experience" title="Slower days, arranged for rest." photo={media.rest}>
           <p>The length of the stay and what it includes are agreed with you before you arrive.</p>
         </Split>
-        <Split id="mother" eyebrow="Mother care" title="Time to be held." photo={media.motherCarry} reverse arch>
+        <Split id="mother" eyebrow="Mother care" title="Time to be held." photo={media.motherCarry} reverse>
           <p>Her days are arranged around rest and recovery, with someone paying attention to how she is.</p>
         </Split>
         <Split id="baby" eyebrow="Baby care" title="Close, while she learns her baby." photo={media.tinyHand}>
           <p>Company and an extra pair of hands, so feeding, settling and sleeping are not figured out alone.</p>
         </Split>
-        <Split id="meals" eyebrow="Daily support and meals" title="Looked after, all day." photo={media.motherHold} reverse arch>
+        <Split id="meals" eyebrow="Daily support and meals" title="Looked after, all day." photo={media.motherHold} banner>
           <p>Meals and daily help are part of the conversation. Tell us what you eat and what your days need.</p>
         </Split>
       </div>

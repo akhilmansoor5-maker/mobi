@@ -1,7 +1,7 @@
 import { Button, TextLink } from "@/components/Button";
 import { CinematicHero } from "@/components/CinematicHero";
 import { ClosingInvite } from "@/components/ClosingInvite";
-import { ArchCards, Head, PhotoBand, Split, Stays, Testimonials } from "@/components/Sections";
+import { Head, PhotoBand, PhotoCards, Split, Stays, Testimonials } from "@/components/Sections";
 import { media } from "@/lib/media";
 import { departments, site } from "@/lib/site";
 
@@ -30,7 +30,7 @@ export default function HomePage() {
       </CinematicHero>
 
       <div className="pt-12 md:pt-24">
-        <Split eyebrow="About Moby" title="When a baby is born, a mother is born too." photo={media.motherHold} arch>
+        <Split eyebrow="About Moby" title="When a baby is born, a mother is born too." photo={media.motherHold}>
           <p>
             Everyone gathers for the baby. Moby gathers for her: a village of rest, care and company, begun by women in
             Malabar.
@@ -52,7 +52,7 @@ export default function HomePage() {
             title="Four departments. One hill."
             lede="Each department keeps one part of her day. Together they are the village she came for."
           />
-          <ArchCards
+          <PhotoCards
             items={departments.map((item, index) => ({
               name: item.name,
               text: item.line,

@@ -166,8 +166,6 @@ em, address, cite, i { font-style: normal; }
     letter-spacing: 0.26em;
     text-transform: uppercase;
   }
-  /* The arch from the Moby mark, used to frame photographs. */
-  .arch { border-radius: 999px 999px 0.5rem 0.5rem; }
   /* Swipe row on phones, grid from tablet up. */
   .rail {
     display: flex;

@@ -20,7 +20,7 @@ export default function ResidentialCarePage() {
         <p>{site.positioning}.</p>
       </CinematicHero>
       <div className="py-12 md:py-20">
-        <Split eyebrow="Stay experience" title={site.name} photo={media.motherCarry} arch>
+        <Split eyebrow="Stay experience" title={site.name} photo={media.motherCarry}>
           <p>The Gem Collection stays, four floors, and suites on the hilltop. Lengths and rates are confirmed with you.</p>
           <div className="pt-4">
             <Button href="/the-hills/the-retreat">Retreat Experience</Button>

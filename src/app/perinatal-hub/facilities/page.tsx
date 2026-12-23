@@ -31,13 +31,13 @@ export default function HubFacilitiesPage() {
       <SubNav items={sections} />
 
       <div className="pt-16 md:pt-24">
-        <Split id="rooms" eyebrow="Rooms and stay options" title="Somewhere quiet that is yours." photo={media.bedTogether} arch>
+        <Split id="rooms" eyebrow="Rooms and stay options" title="Somewhere quiet that is yours." photo={media.bedTogether} banner>
           <p>Ask about the rooms and stay options open for your dates. We will walk you through them in person.</p>
         </Split>
         <Split id="dining" eyebrow="Dining" title="Food for the weeks of recovery." photo={media.motherWindow} reverse>
           <p>Tell us what you eat at home and what you need now, and we will talk through how meals work.</p>
         </Split>
-        <Split id="care-areas" eyebrow="Care and treatment areas" title="Where care happens." photo={media.finger} arch>
+        <Split id="care-areas" eyebrow="Care and treatment areas" title="Where care happens." photo={media.finger} banner>
           <p>Kept calm and unhurried. See them when you visit.</p>
         </Split>
         <Split id="common" eyebrow="Common facilities" title="Room for company." photo={media.motherHold} reverse>

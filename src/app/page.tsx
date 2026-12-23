@@ -70,21 +70,22 @@ export default function ParentPage() {
             title="When a baby is born, a mother is born too."
             lede="The world gathers for the baby. Moby gathers for her."
           />
-          <div className="mt-14 grid gap-6 md:grid-cols-2">
+          <div className="mt-12 grid gap-4 md:grid-cols-2 md:gap-5">
             {homes.map((home, index) => (
-              <Reveal key={home.href} delay={index * 0.08} className={index ? "md:mt-20" : ""}>
-                <Link href={home.href} className="group block">
-                  <div className="arch relative aspect-[3/4] overflow-hidden">
-                    <PlaceImage photo={home.photo} className="drift" sizes="(min-width: 768px) 50vw, 100vw" />
-                  </div>
-                  <div className="mt-8 flex items-start justify-between gap-6 border-t border-plum/20 pt-6">
-                    <div>
-                      <Eyebrow>{home.place}</Eyebrow>
-                      <h3 className="mt-4 text-[clamp(2rem,3.4vw,3rem)]">{home.name}</h3>
-                      <p className="mt-3 max-w-md text-plum/80">{home.text}</p>
-                      <span className="label mt-5 inline-block border-b border-gold pb-1">{home.action}</span>
-                    </div>
-                    <ArrowUpRight className="h-8 w-8 shrink-0 text-sage transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
+              <Reveal key={home.href} delay={index * 0.08}>
+                <Link
+                  href={home.href}
+                  className="lift group relative flex min-h-[24rem] flex-col justify-end overflow-hidden rounded-[2rem] text-linen md:min-h-[28rem]"
+                >
+                  <PlaceImage photo={home.photo} className="drift" sizes="(min-width: 768px) 50vw, 100vw" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-plum/95 via-plum/55 to-transparent" />
+                  <div className="relative px-7 pb-8 pt-24 md:px-10">
+                    <Eyebrow on="photo">{home.place}</Eyebrow>
+                    <h3 className="mt-3 text-[clamp(1.9rem,3vw,2.6rem)]">{home.name}</h3>
+                    <p className="mt-3 max-w-md text-linen/90">{home.text}</p>
+                    <span className="label mt-6 inline-flex items-center gap-2 rounded-full bg-linen px-6 py-3 text-plum">
+                      {home.action} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </span>
                   </div>
                 </Link>
               </Reveal>
@@ -93,7 +94,7 @@ export default function ParentPage() {
         </div>
       </section>
 
-      <Split eyebrow="About Moby" title="A village, rebuilt around her." photo={media.twoWomen} arch>
+      <Split eyebrow="About Moby" title="A village, rebuilt around her." photo={media.twoWomen}>
         <p>
           Moby is a maternal and baby wellness brand. It began when friends in Malabar noticed that the village around a
           new mother had quietly disappeared, and chose to rebuild it together.
