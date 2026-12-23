@@ -3,7 +3,6 @@ import { CinematicHero } from "@/components/CinematicHero";
 import { Eyebrow } from "@/components/Eyebrow";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { Reveal } from "@/components/Reveal";
-import { VideoGallery } from "@/components/VideoGallery";
 import { media, type GalleryItem } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -42,13 +41,6 @@ export default function HubGalleryPage() {
 
         <div className="mx-auto mt-4 max-w-[1300px]">
           <GalleryGrid items={hubGallery} />
-
-          <div className="mt-16 md:mt-20">
-            <Reveal className="mx-auto mb-8 max-w-2xl text-center">
-              <Eyebrow center>Film</Eyebrow>
-            </Reveal>
-            <VideoGallery />
-          </div>
         </div>
       </section>
 

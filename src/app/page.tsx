@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button, TextLink } from "@/components/Button";
+import { Button } from "@/components/Button";
 import { CinematicHero } from "@/components/CinematicHero";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Footer } from "@/components/Footer";
@@ -8,37 +8,8 @@ import { Navigation } from "@/components/Navigation";
 import { PlaceImage } from "@/components/PlaceImage";
 import { Reveal } from "@/components/Reveal";
 import { SwipeRail } from "@/components/SwipeRail";
-import { reviews, serviceAreas, type CareArea } from "@/lib/content";
 import { media } from "@/lib/media";
 import { parentNav, site } from "@/lib/site";
-
-const highlightOverlays = [
-  "from-sage/85 via-sage/40 to-transparent",
-  "from-rose/85 via-rose/40 to-transparent",
-  "from-plum/85 via-plum/40 to-transparent",
-];
-
-function ServiceHighlight({ area, index }: { area: CareArea; index: number }) {
-  return (
-    <Link
-      href={`/services#${area.id}`}
-      className="lift group relative flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-[1.5rem] text-linen md:min-h-[26rem]"
-    >
-      <PlaceImage
-        photo={area.photo}
-        className="drift transition duration-700 group-hover:scale-[1.04] motion-reduce:transform-none"
-        sizes="(min-width: 768px) 33vw, 85vw"
-      />
-      <div className={`absolute inset-0 bg-gradient-to-t ${highlightOverlays[index % 3]}`} aria-hidden="true" />
-      <div className="relative z-10 px-6 pb-7 pt-20">
-        <p className="font-serif text-[1.35rem] leading-none text-gold">{String(index + 1).padStart(2, "0")}</p>
-        <p className="mt-4 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-linen/80">{area.eyebrow}</p>
-        <h3 className="mt-2 font-serif text-[clamp(1.5rem,5vw,1.95rem)] leading-tight">{area.name}</h3>
-        <p className="mt-2 text-[0.95rem] leading-relaxed text-linen/90">{area.line}</p>
-      </div>
-    </Link>
-  );
-}
 
 const description =
   "Moby gathers for the mother. The Hills by Moby is a Kerala hilltop wellness retreat. Moby Perinatal Hub is in Manjeri.";
@@ -46,10 +17,6 @@ const description =
 const footerItems = [
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Our Services" },
-  { href: "/residential-care", label: "Residential Care" },
-  { href: "/facilities", label: "Facilities" },
-  { href: "/locations", label: "Our Locations" },
-  { href: "/team", label: "Our Team" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact Us" },
 ] as const;
@@ -234,9 +201,6 @@ export default function ParentPage() {
               </div>
             </Link>
           </SwipeRail>
-          <div className="mt-6 flex justify-center">
-            <TextLink href="/locations">All Moby locations</TextLink>
-          </div>
         </div>
       </section>
 
@@ -268,78 +232,6 @@ export default function ParentPage() {
         </Reveal>
       </section>
 
-      <section className="px-5 pb-12 sm:px-6 md:px-12 md:pb-16 lg:px-16">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow center>Service highlights</Eyebrow>
-          <h2 className="mt-5 text-[clamp(1.9rem,5vw,3rem)] leading-tight">Care that begins with her.</h2>
-          <p className="mt-4 text-[1.02rem] leading-relaxed text-plum/80">
-            Expert pregnancy and postnatal care. Personalised care for you and your little one.
-          </p>
-        </Reveal>
-
-        <div className="mx-auto mt-9 max-w-[1300px]">
-          <SwipeRail
-            hint="Swipe the care areas"
-            desktop={
-              <ul className="grid gap-5 md:grid-cols-3">
-                {serviceAreas.map((area, index) => (
-                  <li key={area.id}>
-                    <Reveal delay={index * 0.07} className="h-full">
-                      <ServiceHighlight area={area} index={index} />
-                    </Reveal>
-                  </li>
-                ))}
-              </ul>
-            }
-          >
-            {serviceAreas.map((area, index) => (
-              <ServiceHighlight key={area.id} area={area} index={index} />
-            ))}
-          </SwipeRail>
-        </div>
-
-        <div className="mt-8 flex justify-center">
-          <TextLink href="/services">All services</TextLink>
-        </div>
-      </section>
-
-      <section className="px-4 pb-12 sm:px-5 md:px-10 md:pb-16 lg:px-16">
-        <Reveal className="mx-auto grid max-w-[1300px] overflow-hidden rounded-[1.75rem] bg-sage text-linen sm:rounded-[2rem] lg:grid-cols-12">
-          <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:col-span-6 lg:aspect-auto lg:min-h-[30rem]">
-            <PlaceImage photo={media.motherCarry} className="drift object-[center_35%]" sizes="(min-width: 1024px) 50vw, 100vw" />
-          </div>
-          <div className="flex flex-col justify-center px-6 py-10 sm:px-8 md:px-12 md:py-14 lg:col-span-6">
-            <Eyebrow on="sage">Residential care</Eyebrow>
-            <h2 className="mt-5 text-[clamp(1.85rem,5vw,2.9rem)] leading-tight">A place to stay, and be looked after.</h2>
-            <p className="mt-4 font-serif text-[clamp(1.2rem,3.5vw,1.55rem)] text-linen/90">{site.promise}</p>
-            <ul className="mt-7 space-y-4">
-              <li className="flex gap-3">
-                <span className="mt-2 h-2 w-2 shrink-0 rotate-45 border border-gold" aria-hidden="true" />
-                <p className="text-[0.98rem] leading-relaxed text-linen/85">
-                  <span className="font-semibold text-linen">The Hills by Moby.</span> The Gem Collection — four stays,
-                  one promise of care — on a Kerala hilltop.
-                </p>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-2 h-2 w-2 shrink-0 rotate-45 border border-gold" aria-hidden="true" />
-                <p className="text-[0.98rem] leading-relaxed text-linen/85">
-                  <span className="font-semibold text-linen">Moby Perinatal Hub.</span> A stay in Manjeri, where she is
-                  not on her own.
-                </p>
-              </li>
-            </ul>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/residential-care" variant="linen">
-                Residential care
-              </Button>
-              <Button href="/contact" variant="lineLight">
-                Enquire about a stay
-              </Button>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
       <section className="px-6 pb-12 md:px-12 md:pb-14 lg:px-16">
         <Reveal className="mx-auto max-w-2xl text-center">
           <Eyebrow center>Google Reviews</Eyebrow>
@@ -349,20 +241,6 @@ export default function ParentPage() {
           </p>
         </Reveal>
 
-        {reviews.length ? (
-          <ul className="mx-auto mt-10 grid max-w-[1100px] gap-4 md:grid-cols-3">
-            {reviews.map((review) => (
-              <li key={`${review.author}-${review.text.slice(0, 16)}`}>
-                <figure className="h-full rounded-[1.5rem] border border-sage/20 bg-linen px-6 py-7">
-                  <blockquote className="font-serif text-[1.2rem] leading-snug">“{review.text}”</blockquote>
-                  <figcaption className="mt-4 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-sage">
-                    {review.author}
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        ) : (
         <Reveal className="mx-auto mt-10 max-w-[900px]">
           <div className="rounded-[2rem] border border-dashed border-sage/40 bg-sage/[0.05] px-7 py-14 text-center md:px-12">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-gold/50 bg-linen">
@@ -379,7 +257,6 @@ export default function ParentPage() {
             </p>
           </div>
         </Reveal>
-        )}
       </section>
 
       <section className="px-4 py-10 sm:px-5 md:px-10 md:py-14 lg:px-16">

@@ -3,7 +3,7 @@ import { CinematicHero } from "@/components/CinematicHero";
 import { Eyebrow } from "@/components/Eyebrow";
 import { PlaceImage } from "@/components/PlaceImage";
 import { Reveal } from "@/components/Reveal";
-import { TeamProfiles, TeamQualifications } from "@/components/TeamProfiles";
+import { SwipeRail } from "@/components/SwipeRail";
 import { media } from "@/lib/media";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -26,6 +26,14 @@ const groups = [
     ground: "bg-rose/15 border-rose/40",
   },
 ];
+
+/** Portrait slots ready for approved photographs and credentials. */
+const profileSlots = [
+  { role: "Doctor / specialist", ground: "bg-sage/[0.08]" },
+  { role: "Nursing & care", ground: "bg-rose/[0.08]" },
+  { role: "Hospitality", ground: "bg-gold/20" },
+  { role: "Welcome team", ground: "bg-plum/[0.06]" },
+] as const;
 
 export default function HillsOurTeamPage() {
   return (
@@ -87,9 +95,66 @@ export default function HillsOurTeamPage() {
         </ul>
       </section>
 
-      <TeamProfiles />
+      <section className="px-6 pb-14 md:px-12 lg:px-16">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <Eyebrow center>Portraits and credentials</Eyebrow>
+          <h2 className="mt-5 text-[clamp(1.7rem,2.8vw,2.4rem)]">Profiles, when approved.</h2>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-plum/80">
+            Replace each placeholder with an approved portrait, name, role, and credentials. Nothing invented is shown
+            here.
+          </p>
+        </Reveal>
 
-      <TeamQualifications />
+        <div className="mx-auto mt-10 max-w-[1300px]">
+          <SwipeRail
+            hint="Swipe profiles"
+            desktop={
+              <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {profileSlots.map((slot, index) => (
+                  <li key={slot.role}>
+                    <Reveal delay={index * 0.05}>
+                      <article className={`overflow-hidden rounded-[1.5rem] border border-sage/20 ${slot.ground}`}>
+                        <div className="flex aspect-[4/5] items-center justify-center border-b border-dashed border-sage/25 bg-linen/60">
+                          <p className="px-4 text-center text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-plum/40">
+                            Portrait pending
+                          </p>
+                        </div>
+                        <div className="px-5 py-5">
+                          <p className="font-serif text-[1.25rem] leading-none text-plum/50">Name</p>
+                          <p className="mt-2 text-sm text-plum/60">{slot.role}</p>
+                          <p className="mt-3 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-gold">
+                            Credentials pending
+                          </p>
+                        </div>
+                      </article>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            }
+          >
+            {profileSlots.map((slot) => (
+              <article
+                key={slot.role}
+                className={`overflow-hidden rounded-[1.5rem] border border-sage/20 ${slot.ground}`}
+              >
+                <div className="flex aspect-[4/5] items-center justify-center border-b border-dashed border-sage/25 bg-linen/60">
+                  <p className="px-4 text-center text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-plum/40">
+                    Portrait pending
+                  </p>
+                </div>
+                <div className="px-5 py-5">
+                  <p className="font-serif text-[1.25rem] leading-none text-plum/50">Name</p>
+                  <p className="mt-2 text-sm text-plum/60">{slot.role}</p>
+                  <p className="mt-3 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-gold">
+                    Credentials pending
+                  </p>
+                </div>
+              </article>
+            ))}
+          </SwipeRail>
+        </div>
+      </section>
 
       <section className="px-6 pb-20 md:px-12 lg:px-16">
         <Reveal className="mx-auto max-w-[1300px] rounded-[2rem] bg-plum px-7 py-14 text-center text-linen md:px-16 md:py-16">
